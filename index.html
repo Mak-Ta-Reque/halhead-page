@@ -23,10 +23,11 @@
       <nav class="top-links">
         <a href="#discovery">The Surprise</a>
         <a href="#method">Method</a>
+        <a href="#mechanistic">Causal Proof</a>
         <a href="#ablation">Step Ablation</a>
         <a href="#visual-proof">Heatmaps &amp; Videos</a>
-        <a href="#hybrid">Hybrid Law</a>
-        <a href="#generalization">Medical &amp; MEDA</a>
+        <a href="#hybrid">Hybrid VLMs</a>
+        <a href="#generalization">HALP, Medical &amp; MEDA</a>
         <a class="btn-pill" href="assets/paper/halhead_paper.pdf" target="_blank">Read PDF</a>
       </nav>
     </div>
@@ -42,27 +43,28 @@
         Across <strong>17 VLMs spanning ten architecture families</strong>, we uncover the opposite mechanism: fewer than <strong>3% of attention heads</strong> actively stare at image patches and vote &ldquo;Yes&rdquo; on absent objects—and we can surgically isolate and turn them off at <strong>~1.0&times; inference speed</strong> with zero retraining.
       </p>
       <div class="hero-actions">
-        <a class="btn btn-primary" href="assets/paper/halhead_paper.pdf" target="_blank">&#128196; Read Full Paper (PDF, 22 pp.)</a>
-        <a class="btn btn-secondary" href="#visual-proof">&#128293; Jump to Medical &amp; Normal Heatmaps</a>
+        <a class="btn btn-primary" href="assets/paper/halhead_paper.pdf" target="_blank">&#128196; Read Revised Paper (PDF, 23 pp.)</a>
+        <a class="btn btn-secondary" href="#mechanistic">&#128300; Mechanistic Causal Proof</a>
+        <a class="btn btn-secondary" href="#visual-proof">&#128293; Medical &amp; Normal Heatmaps</a>
         <a class="btn btn-secondary" href="#quickstart">&#9889; Quickstart &amp; BibTeX</a>
       </div>
 
       <div class="kpi-grid">
         <div class="kpi-card">
           <div class="kpi-val accent-blue">+61.7 pp</div>
-          <div class="kpi-label">Mean selectivity across 5 dense VLMs at <strong>~1.0&times; latency</strong> (vs. +0.8 pp VCD at 2.0&times;, +7.5 pp PAI)</div>
+          <div class="kpi-label">Mean selectivity across 5 dense VLMs at <strong>1.00&ndash;1.02&times; single-step latency</strong> (+9.2 to +14.5 pp on unselected <em>N=519</em> binary)</div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-val accent-green">95.8%</div>
-          <div class="kpi-label">Held-out hallucinations eliminated on Qwen3-VL-8B by masking just <strong>2.8% of heads</strong> (0.0% broken outputs)</div>
+          <div class="kpi-val accent-green">+42.5 pp</div>
+          <div class="kpi-label">Gain on <strong>negated absent queries</strong> (&ldquo;Is <em>w</em> absent?&rdquo; &rarr; &ldquo;Yes&rdquo;) on Qwen3-VL-8B (37.5% &rarr; 80.0%; matched Yes-bias collapses to 28.8%)</div>
         </div>
         <div class="kpi-card">
           <div class="kpi-val">100%</div>
-          <div class="kpi-label">Of top hallucination heads live strictly in <strong>Full-Attention</strong> layers in 27B&ndash;35B hybrid GatedDeltaNet VLMs</div>
+          <div class="kpi-label">Of top hallucination heads reside in <strong>Full-Attention / QSA</strong> layers across two tested 27B&ndash;35B hybrid GatedDeltaNet VLMs</div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-val accent-teal">0 Med Data</div>
-          <div class="kpi-label">COCO-discovered heads cut clinical FPs by <strong>40.7%</strong> &amp; lift LLaVA-Next-8B &times; IU-Xray by <strong>+10.36 pp</strong> (2 heads)</div>
+          <div class="kpi-val accent-teal">+12.6 pp</div>
+          <div class="kpi-label">Zero-med clinical specificity gain (58.5% &rarr; 71.1%, <em>N=1,006</em>), with explicit recall cost accounting &amp; +10.36 pp on LLaVA-Next &times; IU-Xray</div>
         </div>
       </div>
     </div>
@@ -75,14 +77,15 @@
       <ul>
         <li><a href="#discovery">1. The Core Surprise</a></li>
         <li><a href="#method">2. How halhead Works (4 Steps)</a></li>
-        <li><a href="#ablation">3. Proof Every Step Matters</a></li>
-        <li><a href="#roles">4. Hidden Fact-Checker Heads</a></li>
-        <li><a href="#benchmark">5. Unified 5-VLM &amp; CHAIR Results</a></li>
-        <li><a href="#visual-proof">6. Visual Proof: Heatmaps &amp; Videos</a></li>
-        <li><a href="#hybrid">7. Hybrid Full-Attention Law</a></li>
-        <li><a href="#generalization">8. HALP-Bench, Medical &amp; MEDA</a></li>
-        <li><a href="#limitations">9. Honest Limitations &amp; Safety</a></li>
-        <li><a href="#quickstart">10. Code Quickstart &amp; Citation</a></li>
+        <li><a href="#mechanistic">3. Mechanistic Causal Proof</a></li>
+        <li><a href="#ablation">4. Proof Every Step Matters</a></li>
+        <li><a href="#roles">5. Hidden Fact-Checker Heads</a></li>
+        <li><a href="#benchmark">6. 5-VLM, Unfiltered &amp; CHAIR</a></li>
+        <li><a href="#visual-proof">7. Visual Proof: Heatmaps &amp; Videos</a></li>
+        <li><a href="#hybrid">8. Hybrid VLM Localization</a></li>
+        <li><a href="#generalization">9. HALP, Medical &amp; MEDA Audit</a></li>
+        <li><a href="#limitations">10. Honest Limitations &amp; Safety</a></li>
+        <li><a href="#quickstart">11. Code Quickstart &amp; Citation</a></li>
       </ul>
     </aside>
 
@@ -107,15 +110,15 @@
             </p>
           </div>
           <div class="compare-card ours">
-            <h4>&#9989; What Actually Happens (Active False Grounding)</h4>
+            <h4>&#9989; What Actually Happens (Active Visual Routing)</h4>
             <p>
-              A tiny, reproducible circuit of <strong>high-visual-attention heads (&lt;3% of the model)</strong> actively locks onto image patches and votes strongly <strong>&ldquo;Yes&rdquo;</strong> for absent objects. Gently muting only their visual keys (<code>-&beta;</code>) erases hallucinations while leaving language fluent and honest vision intact.
+              A tiny, reproducible circuit of <strong>high-visual-attention heads (&lt;3% of the model)</strong> actively attends to image patches and mediates false <strong>&ldquo;Yes&rdquo;</strong> predictions on absent objects. Suppressing their visual keys (<code>-&beta;</code>) removes visual-value contributions while leaving text logits and within-text ratios intact (with exact softmax renormalization <code>1/D</code>).
             </p>
           </div>
         </div>
 
         <p>
-          To test how concentrated this circuit is, we rank every attention head in <strong>Qwen3-VL-8B</strong> (1,152 total heads) and mask just the top few heads&rsquo; attention to image tokens. Masking just <strong>32 heads (2.8% of the model)</strong> eliminates <strong>95.8% of held-out hallucinations</strong> (Relative Knockout Credit <code>RKC = +0.932</code> vs. <code>+0.024</code> for layer-matched random heads) with <strong>0.0% broken outputs</strong>, and transfers cleanly to multi-panel 2&times;2 grids (<code>H-Grid-RKC = +0.927</code>).
+          To test how concentrated this circuit is, we rank every attention head in <strong>Qwen3-VL-8B</strong> (1,152 total heads) and mask just the top few heads&rsquo; attention to image tokens. Masking just <strong>32 heads (2.8% of the model)</strong> eliminates <strong>93.8%</strong> of held-out hallucinations under zero-reuse 1-Hal discovery (<code>RKC = +0.911</code>, <code>H-Grid-RKC = +0.820</code>) and <strong>95.8%</strong> under 4-Hal discovery (<code>RKC = +0.932</code>, <code>H-Grid-RKC = +0.927</code> vs. <code>0.6%</code> for layer-matched random heads) with <strong>0.0% broken outputs</strong>.
         </p>
 
         <figure class="figure-card">
@@ -163,26 +166,52 @@
           </div>
 
           <div class="step-card">
-            <div class="step-head"><span class="step-num">3</span><h4>Pre-Softmax Visual-Key Masking (&minus;&beta;)</h4></div>
+            <div class="step-head"><span class="step-num">3</span><h4>Pre-Softmax Visual-Key Masking &amp; Exact Renormalization</h4></div>
             <p>
-              Zeroing out an entire head destroys text-to-text syntax. Instead, we subtract a constant <code>&beta;</code> solely from pre-softmax attention logits on <strong>image tokens</strong> <code>V</code>. Because <code>e<sup>&minus;15</sup> &approx; 3&times;10<sup>&minus;7</sup></code> (and even <code>&beta;=5&ndash;6</code> removes &gt;98% of visual mass), the head&rsquo;s camera shuts off while language processing stays 100% intact.
+              Instead of zeroing out an entire head, we subtract <code>&beta;</code> strictly from pre-softmax logits on <strong>image tokens</strong> <code>V</code>. Letting original visual mass be <code>m</code>, softmax renormalizes by <code>D = 1 &minus; m + e<sup>&minus;&beta;</sup>m</code>: visual weights become <code>e<sup>&minus;&beta;</sup>a<sub>j</sub>/D</code> and text weights scale by <code>1/D</code> (preserving text logits and within-text ratios, though <em>not</em> leaving text weights unchanged). For pure cross-attention layers (e.g., Llama-3.2), uniform logit bias cancels, so we apply per-head <code>o_proj</code> gating <code>e<sup>&minus;&beta;</sup></code>.
             </p>
-            <div class="formula-pill">A_tilde = softmax( QK^T / &radic;d_k + M_causal &minus; &beta; &middot; 1[head &isin; S &and; key &isin; V] )</div>
+            <div class="formula-pill">o_tilde = (e^(&minus;&beta;)/D) &middot; o_vis + (1/D) &middot; o_text, &nbsp; D = 1 &minus; m + e^(&minus;&beta;)m</div>
           </div>
 
           <div class="step-card">
-            <div class="step-head"><span class="step-num">4</span><h4>Exact 2<sup>M</sup> Combinatorial Shapley Separation</h4></div>
+            <div class="step-head"><span class="step-num">4</span><h4>Exact 2<sup>M</sup> Local Search &amp; Shapley Attribution</h4></div>
             <p>
-              Not every high-attention head is guilty! Caching hidden states before the earliest candidate layer lets us evaluate <strong>every single subset</strong> of the top <em>M &le; 12</em> heads (256&ndash;4,096 teams) in 4&ndash;16 minutes with <strong>zero approximation error</strong> (<code>max|&Delta;P| = 0.000000</code>), yielding exact Shapley scores that isolate pure hallucination drivers <em>S*</em>.
+              Caching hidden states before the earliest candidate layer lets us evaluate <strong>all 2<sup>M</sup> subsets</strong> of the local pool <em>M &le; 12</em> (256&ndash;4,096 teams) in 4&ndash;16 minutes with verified nonempty replay fidelity (<code>max|&Delta;P| = 0.000000</code> on Qwen3-VL-8B, <code>1.0&times;10<sup>&minus;5</sup></code> on Gemma-3-4B). Exact 2<sup>M</sup> argmax optimizes the frozen subset <em>S*</em>, while exact Shapley values diagnose drivers, shared visual heads, and fact-checkers.
             </p>
-            <div class="formula-pill">&Delta;_Sel(S) = HFR(S) &minus; (1 &minus; CleanPos(S)), &nbsp; &phi;_Sel = &phi;_Hal &minus; &phi;_Clean</div>
+            <div class="formula-pill">S* = argmax_{S &sube; C} &Delta;_Sel(S), &nbsp; &phi;_Sel = &phi;(RKC_Hal) &minus; &phi;(RKC_Clean)</div>
           </div>
         </div>
       </section>
 
+      <!-- NEW SECTION: MECHANISTIC CAUSAL PROOF -->
+      <section id="mechanistic">
+        <div class="section-tag">03 &middot; Mechanistic Causal Verification</div>
+        <h2>Three Rigorous Controls: Not Text Renormalization, Not Generic Yes-Bias, and Visually Grounded</h2>
+        <p>
+          Before trusting any attention-head intervention, three tough scientific questions must be answered with controlled experiments using <strong>strictly frozen COCO presets</strong>:
+        </p>
+
+        <figure class="figure-card">
+          <img src="assets/figures/fig_p0_mechanistic_controls.png" alt="Three mechanistic verification controls: softmax renormalization decomposition, polarity-flipped Yes/No and A/B forced choice, and patch occlusion plus visual-value patching" loading="lazy" />
+          <figcaption class="figure-caption">
+            <strong>Figure 3 &mdash; Mechanistic causal verification across Gemma-3-4B, Qwen2.5-VL-7B, and Qwen3-VL-8B (frozen COCO presets).</strong>
+            (A) Exact softmax renormalization decomposition (&beta;=15): pure visual removal (<code>e<sup>&minus;&beta;</sup>o<sub>vis</sub>+o<sub>text</sub></code>) drives 83%&ndash;92% hallucination flipping, whereas pure text renormalization alone (<code>o<sub>vis</sub>+o<sub>text</sub>/D</code>) gives 0%&ndash;4%.
+            (B) Negated absent-object queries (&ldquo;Is <em>w</em> absent?&rdquo; &rarr; &ldquo;Yes&rdquo;) and randomized A/B forced choice (no Yes/No tokens!): Qwen3-VL-8B and Qwen2.5-VL-7B jump to 80% / 79% on negated absent queries while matched-recall Yes-bias collapses to 29% / 22%; Gemma-3-4B improves strongly on A/B forced choice (21% &rarr; 58%) but fails negated Yes/No (16% &rarr; 1%).
+            (C) 15% targeted patch occlusion and clean-to-hallucinated visual-value patching (<code>S* o<sub>vis</sub></code>) far outperform random patches, background patches, <code>o<sub>text</sub></code> patching, random heads, and sham controls.
+            <span class="zoom-hint">Click to zoom</span>
+          </figcaption>
+        </figure>
+
+        <ul>
+          <li><strong>1. Exact Softmax Renormalization Decomposition:</strong> Because subtracting <code>&beta;</code> from visual logits rescales text outputs by <code>1/D</code>, we separated all terms analytically (matching pre-softmax masking within BF16 error 0.005&ndash;0.028). Pure visual-value removal <em>without</em> text renormalization yields <strong>87.5% mean HFR</strong> across the 3 models (91.7% / 83.3% / 87.5%), whereas pure text renormalization alone yields <strong>1.4% mean HFR</strong> (4.2% / 0.0% / 0.0%; 0.0 pp selectivity). Standard pre-softmax masking keeps the highest CleanPos retention (76.4% vs. 69.4% visual-only / 69.4% full-zero) and highest continuous selectivity RKC (+0.543 vs. +0.487) on all three models.</li>
+          <li><strong>2. Visual Proposition vs. Generic &ldquo;Yes&rdquo;-Bias (Unselected <em>N=80</em>):</strong> On negated absent-object queries (<em>&ldquo;Is {w} absent?&rdquo;</em>, where the correct answer is <strong>&ldquo;Yes&rdquo;</strong>!), a validation-tuned Global Yes-Logit Penalty matched at <code>halhead</code>&rsquo;s recall <em>crashes</em> accuracy (Qwen3-VL-8B: 37.5% &rarr; 28.8%; Qwen2.5-VL-7B: 51.2% &rarr; 22.5%) and destroys pair consistency. In contrast, frozen <code>halhead</code> presets <strong>increase &ldquo;Yes&rdquo; accuracy on absent objects</strong> to <strong>80.0%</strong> (+42.5 pp) on Qwen3-VL-8B and <strong>78.8%</strong> (+27.5 pp) on Qwen2.5-VL-7B, raising all-polarity balanced accuracy to <strong>86.9% / 85.3%</strong> and randomized A/B forced-choice hallucination accuracy (zero Yes/No tokens!) from 33.3% &rarr; <strong>87.5%</strong> and 54.2% &rarr; <strong>83.3%</strong>. <em>Important architectural nuance:</em> On <strong>Gemma-3-4B</strong>, <code>halhead</code> still improves A/B forced choice strongly on hallucinations (20.8% &rarr; <strong>58.3%</strong>, balanced 71.2% &rarr; 80.0%), <em>but</em> fails negated Yes/No (16.2% &rarr; 1.2%), revealing a mixed proposition + affirmative-response mechanism.</li>
+          <li><strong>3. Image-Level Patch Occlusion &amp; Visual-Value Patching (<em>n=24</em> Matched Pairs):</strong> Replacing only the top-15% <code>halhead</code>-attended pixels with mid-gray flips <strong>79.2%</strong> of hallucinations on Qwen3-VL-8B (<code>&Delta;logit = &minus;7.09</code>) and <strong>25.0%</strong> on Gemma-3-4B (<code>&minus;7.88</code>), far exceeding equal-area random patches (12.5% / 8.3%) and background patches (4.2% / 8.3%). Swapping <em>only</em> the visual value output <code>o<sub>vis</sub></code> of <em>S*</em> from a clean absent-object image into a hallucinating run (<code>Clean &rarr; Hal</code>) flips <strong>54.2%</strong> (<code>&minus;5.35</code>) on Qwen3-VL-8B and <strong>33.3%</strong> (<code>&minus;9.28</code>) on Gemma-3-4B, vs. 4.2% / 12.5% for <code>o<sub>text</sub></code> patching and <strong>0.0%</strong> for layer-matched random heads and sham patches. Reverse <code>Hal &rarr; Clean</code> <code>o<sub>vis</sub></code> patching lifts Qwen3-VL-8B logits by <code>+3.99</code> (vs. <code>+0.23</code> random) without crossing 0.5 unilaterally (0%&ndash;4.2% flips), confirming visual-value mediation rather than standalone sufficiency.</li>
+        </ul>
+      </section>
+
       <!-- SECTION 3 -->
       <section id="ablation">
-        <div class="section-tag">03 &middot; Step-by-Step Component Ablation</div>
+        <div class="section-tag">04 &middot; Step-by-Step Component Ablation</div>
         <h2>Proof That Every Single Stage of the Methodology Strictly Improves the Final Score</h2>
         <p>
           A fair question for any multi-stage method is: <em>are all four stages genuinely necessary, or could we drop one without losing accuracy?</em>
@@ -316,16 +345,16 @@
         </div>
 
         <div class="callout green">
-          <div class="callout-title">Key Takeaway from the Step-by-Step Ablation</div>
+          <div class="callout-title">Key Takeaway + Exact Pairwise Interactions &amp; Cheap O(M&sup2;) Stepwise Search</div>
           <p>
-            Every stage earns its place: hallucination strips beat standard visual strips on <strong>5/5 models (+17.5 pp)</strong>; the referring prompt and distractor subtraction add <strong>+25.0 to +28.3 pp</strong>; masking visual keys only beats full-head output zeroing by <strong>+3.3 pp</strong> and saves <strong>+5.8 pp</strong> of clean-positive recall; and exact 2<sup>M</sup> combinatorial separation beats greedy top-<em>k</em> (+4.2 pp), individual Shapley (+6.7 pp), and unexcluded sets (+15.8 pp).
+            Every stage earns its place on the 5-model mean: hallucination strips beat visual strips (+17.5 pp), referring queries and contrast add +25.0 to +28.3 pp, visual-key masking beats full-head zeroing (+3.3 pp, +5.8 pp CleanPos), and joint 2<sup>M</sup> search beats greedy (+4.2 pp) and unexcluded sets (+15.8 pp). Computing exact pairwise interaction contrasts <code>I<sub>ij</sub>(S)</code> confirms strong non-additivity (max context interaction <code>0.645</code> on Gemma-3-4B, <code>0.391</code> on Qwen3-VL-4B): cheap <code>O(M&sup2;)</code> forward stepwise search (15&ndash;75 evals) matches exhaustive 2<sup>M</sup> search on LLaVA-1.5 (0.395) and Qwen3-VL-8B (0.843), <em>but fails severely on strongly interacting Gemma-3-4B (0.295 vs. 0.667)</em>. Note also that Individual Shapley slightly edges joint selection on the <em>n=24</em> slice for Gemma-3-4B and Qwen3-VL-8B (+62.5 vs. +58.3 pp) while collapsing CleanPos on LLaVA-1.5 and Qwen2.5-VL (45.8%).
           </p>
         </div>
       </section>
 
       <!-- SECTION 4 -->
       <section id="roles">
-        <div class="section-tag">04 &middot; Mechanistic Insight</div>
+        <div class="section-tag">05 &middot; Mechanistic Insight</div>
         <h2>Why Greedy Top-<em>k</em> Fails: High-Attention Heads Play Three Opposite Roles</h2>
         <p>
           If you simply sort heads by how hard they stare at a hallucinated image and mask the top <em>k</em>, you make a costly mistake. Exact 2<sup>M</sup> Shapley attribution—and independent single-head direct logit attribution (<code>&Delta;logit(Yes &minus; No)</code>)—reveals that high-attention heads split into <strong>three opposite functional roles</strong> with <strong>100% logit-sign separation</strong> across all five dense VLMs:
@@ -356,15 +385,18 @@
         </div>
       </section>
 
-      <!-- SECTION 5 -->
+      <!-- SECTION 6 -->
       <section id="benchmark">
-        <div class="section-tag">05 &middot; Core Benchmark &amp; Open-Ended Captioning</div>
-        <h2>Unified Five-Model Benchmark &amp; Open-Ended CHAIR Captioning</h2>
+        <div class="section-tag">06 &middot; Core Benchmark, Unfiltered Eval &amp; Scaled CHAIR</div>
+        <h2>Unified Five-Model Benchmark, Unfiltered Binary (<em>N=519</em>) &amp; Scaled CHAIR (<em>N=331</em>)</h2>
         <p>
-          Across all five dense VLMs under an identical held-out protocol (<em>n = 24</em> hallucinations, <em>24</em> clean positives, <em>24</em> clean negatives per model, 95% bootstrap CIs), <code>halhead</code> achieves <strong>+61.7 pp mean selectivity</strong> with <strong>100.0% true-negative accuracy</strong> and <strong>0.0% broken readouts</strong> at virtually zero latency overhead (<strong>1.00&times;&ndash;1.02&times;</strong>). In contrast, VCD averages only <code>+0.8 pp</code> at <strong>2.03&times; latency</strong> (and degrades Qwen3-VL-8B TN accuracy to 66.7%), PAI averages <code>+7.5 pp</code>, and SPIN-style low-visual suppression averages <code>+0.8 pp</code>.
+          Across all five dense VLMs under an identical held-out protocol (<em>n = 24</em> hallucinations, <em>24</em> clean positives, <em>24</em> clean negatives per model, 95% bootstrap CIs), <code>halhead</code> achieves <strong>+61.7 pp mean selectivity</strong> with <strong>100.0% true-negative accuracy</strong> and <strong>0.0% broken readouts</strong> at <strong>1.00&times;&ndash;1.02&times; single-step latency</strong> (vs. VCD <code>+0.8 pp</code> at <code>2.03&times;</code>, PAI <code>+7.5 pp</code>, low-visual suppression <code>+0.8 pp</code>).
         </p>
         <p>
-          Moving beyond binary Yes/No questions to <strong>open-ended 2&ndash;3 sentence captioning</strong> (80 COCO categories), <code>halhead</code> lowers sentence-level hallucinations (<code>CHAIR_s</code>) on <strong>4 of 5 models</strong> (reducing the 5-model mean from <code>50.8% &rarr; 45.8%</code>, while uniform visual amplification PAI worsens Qwen3-VL-8B to <code>66.7%</code>) and simultaneously <em>increases</em> mean ground-truth object recall (<code>48.4% &rarr; 49.8%</code>) with unchanged caption length (<code>34.0 &rarr; 34.2</code> words).
+          <strong>Unfiltered Full-Distribution Binary Evaluation (<em>N = 519</em>, Zero Screening):</strong> Evaluating on ALL 519 unselected held-out COCO queries (159 <code>hal_eval</code> + 240 <code>tp_eval</code> + 120 <code>tn_eval</code>, zero cross-split <code>image_id</code> overlap with discovery) yields large, statistically significant gains: <strong>Qwen3-VL-8B</strong> jumps from <code>70.7% &rarr; 85.2%</code> (<strong>+14.5 pp</strong>, image-clustered 95% CI <code>[+9.7, +19.3]</code>, Balanced Acc <code>72.7% &rarr; 84.8%</code>, unnormalized <code>&Delta;logit = &minus;7.08</code>), and <strong>Gemma-3-4B</strong> jumps from <code>71.9% &rarr; 81.1%</code> (<strong>+9.2 pp</strong>, CI <code>[+4.6, +13.7]</code>, Balanced Acc <code>73.5% &rarr; 80.6%</code>, <code>&Delta;logit = &minus;15.78</code>), with 0 new FPs and 48 / 53 new FNs.
+        </p>
+        <p>
+          <strong>Honest Reality Check on Scaled Open-Ended CHAIR (<em>N = 331</em> Unique Held-Out Crops / 318 Images):</strong> On the small <em>n = 24</em> hallucination-prone crop subset, <code>halhead</code> reduced mean <code>CHAIR_s</code> from <code>50.8% &rarr; 45.8%</code>. However, scaling open-ended 2&ndash;3 sentence captioning to all <strong><em>N = 331</em> unselected held-out COCO crops</strong> (100% valid captions) reveals only modest, statistically non-significant changes: <strong>Gemma-3-4B</strong> <code>CHAIR_s: 37.8% &rarr; 37.2%</code> (&Delta;=&minus;0.6 pp, CI <code>[&minus;5.4, +4.5]</code>), <code>CHAIR_i: 25.0% &rarr; 24.1%</code>, Recall <code>59.4% &rarr; 60.6%</code>; <strong>Qwen3-VL-8B</strong> <code>CHAIR_s: 40.8% &rarr; 39.9%</code> (&Delta;=&minus;0.9 pp, CI <code>[&minus;4.8, +3.0]</code>), <code>CHAIR_i: 24.5% &rarr; 25.9%</code>, Recall <code>63.6% &rarr; 61.7%</code>. Thus, binary-verification driver presets strongly improve object-existence verification, polarity-flipped judgments, and A/B forced choice, whereas open-ended multi-sentence hallucinations recruit broader generative circuits.
         </p>
 
         <figure class="figure-card">
@@ -379,7 +411,7 @@
 
       <!-- SECTION 6 -->
       <section id="visual-proof">
-        <div class="section-tag">06 &middot; Qualitative Visual Proof</div>
+        <div class="section-tag">07 &middot; Illustrative Qualitative Proof (&beta; &isin; {5, 6} vs. Quantitative &beta; = 15)</div>
         <h2>Seeing the Removal: Medical &amp; Normal Attention Heatmaps (POPE &amp; CHAIR) + Live Videos</h2>
         <p>
           How does masking these heads look directly on the image? Below we visualize spatial attention heatmaps of the tracked COCO-discovered heads using a <strong>lower minimal-sufficient bias (&beta; &isin; {5, 6})</strong> rendered on a <strong>shared absolute color scale</strong> (anchored to each baseline panel&rsquo;s peak, with no independent per-panel min&ndash;max stretching).
@@ -445,18 +477,18 @@
         </div>
       </section>
 
-      <!-- SECTION 7 -->
+      <!-- SECTION 8 -->
       <section id="hybrid">
-        <div class="section-tag">07 &middot; Frontier 27B&ndash;35B Hybrid Architectures</div>
-        <h2>The Universal Full-Attention Law &amp; Bidirectional Creation (+&beta;)</h2>
+        <div class="section-tag">08 &middot; Frontier 27B&ndash;35B Hybrid Architectures</div>
+        <h2>Preferential Full-Attention Localization in Two Tested Hybrid VLMs &amp; Bidirectional Creation (+&beta;)</h2>
         <p>
-          Next-generation 27B&ndash;35B VLMs like <strong>Qwen3.8-27B</strong> and <strong>Qwen4-35B-A3B</strong> (Sparse MoE with 4-stream Hyper-Connections) replace <strong>75% of Transformer layers</strong> (85.7% of all heads!) with linear-recurrence <strong>GatedDeltaNet</strong> layers. Where do hallucination circuits live when softmax attention is this rare?
+          Next-generation 27B&ndash;35B VLMs like <strong>Qwen3.8-27B</strong> and <strong>Qwen4-35B-A3B</strong> (Sparse MoE with 4-stream Hyper-Connections) replace <strong>75% of Transformer layers</strong> (85.7% of all heads!) with linear-recurrence <strong>GatedDeltaNet</strong> layers. Where does hallucination control localize when softmax attention is this sparse?
         </p>
 
         <div class="callout teal">
-          <div class="callout-title">The Universal Full-Attention Law</div>
+          <div class="callout-title">Preferential Full-Attention Localization (Two Tested Hybrid Families)</div>
           <p>
-            Across both frontier hybrid families, <strong>100% of top hallucination heads</strong> (all Top-228 in Qwen3.8-27B and all Top-88 in Qwen4-35B-A3B, peaking at Layer 19) reside <strong>exclusively in softmax full-attention / QSA layers</strong>. Independently zeroing top GatedDeltaNet heads yields only <strong>0.0%&ndash;6.2%</strong> elimination (matching random controls at 0.0%&ndash;3.1%). Intuitively, softmax attention acts like a <em>random-access 2D spatial map</em> that can jump directly to specific patches to fabricate an object, whereas linear recurrence compresses history into a fixed-size state.
+            Across both tested hybrid VLMs, <strong>100% of top-ranked heads</strong> (Top-228 in Qwen3.8-27B and Top-88 in Qwen4-35B-A3B, peaking at Layer 19) reside in <strong>softmax full-attention / QSA layers</strong>. Because L1-normalized unrolled recurrence weights differ in scale from softmax probabilities, we ranked GatedDeltaNet heads independently within their own family and ablated them via visual value-zeroing: they exert only <strong>0.0%&ndash;6.2%</strong> causal effect (matching random controls at 0.0%&ndash;3.1%). On Qwen4-35B-A3B, excluding fact-checker <code>L19H8</code> lifts OOS elimination from 0.0% to 20.0% (95.0% CleanPos, 87.5% TN), though masking <code>L19H3</code> triggers 6.2%&ndash;18.8% formatting-sensitive Markdown bolding (<code>&quot;**&quot;</code>) as the first token.
           </p>
         </div>
 
@@ -481,7 +513,7 @@
 
       <!-- SECTION 8 -->
       <section id="generalization">
-        <div class="section-tag">08 &middot; Out-of-Domain Generalization</div>
+        <div class="section-tag">09 &middot; Out-of-Domain Generalization &amp; Harm Audit</div>
         <h2>Zero-Shot Transfer to HALP-Bench, Clinical Medical VQA &amp; Direct Comparison Against MEDA</h2>
         <p>
           Do heads discovered on a handful of natural MSCOCO images generalize to completely unseen benchmarks, other model families, and high-stakes clinical imaging—with <strong>zero target-domain labels and zero medical training data</strong>? We tested three demanding external suites:
@@ -496,13 +528,12 @@
 
           <div class="tab-panel active" id="tab-halp">
             <p>
-              Across all <strong>8 official HALP models</strong> (+ LLaVA-1.5-7B) and all <strong>6 benchmarks</strong> (AMBER, POPE, MME, HallusionBench, HaloQuest, MathVista; <em>N = 1,200</em>/model), masking a mean of just <strong>3.6 COCO heads (0.42%)</strong> eliminates <strong>21.1%</strong> of false positives and beats supervised <strong>HALP</strong> early refusal by <strong>+13.8 pp</strong> effective accuracy (<code>58.8%</code> vs. <code>45.0%</code> at 56.4% coverage). Combining them—using HALP&rsquo;s probe as a selective gate to activate <code>halhead</code> instead of refusing (<strong>HALP-Gated <code>halhead</code></strong>)—reaches <strong>60.9% (+15.9 pp over HALP, 93.3% CleanPos retention, 100% coverage)</strong>, beating HALP on <strong>9/9 models</strong> and by <strong>+28.1 pp</strong> on HallusionBench.
+              Re-evaluating all <strong>8 official HALP models</strong> (+ LLaVA-1.5-7B) across 6 benchmarks (<em>N = 1,200</em>/model) under <strong>strictly nested, image-grouped 5-fold CV</strong> (fitting probe and threshold strictly inside image-disjoint training folds): <strong>Original Baseline</strong> averages <code>61.1%</code>; <strong>Nested HALP Refusal</strong> achieves high <strong>selective accuracy (79.1%)</strong> on the <code>46.7%</code> of queries it answers (<code>AUC = 0.752</code>, <code>AURC = 0.220</code>); full-coverage <strong><code>halhead</code> alone</strong> (3.6 COCO heads = 0.42%) averages <code>58.8%</code> (&minus;2.3 pp vs. Baseline, cutting 21.1% of FPs). Crucially, <strong>Nested HALP-Gated <code>halhead</code></strong> (<code>60.2%</code> at 100% coverage) beats <strong>HALP-Gated Simple No-Bias</strong> (<code>57.2%</code>) by <strong>+3.0 pp</strong> (and slightly lifts open-ended accuracy <code>38.6% &rarr; 39.0%</code>), while unsupervised <strong>Confidence-Gated <code>halhead</code></strong> (zero HALP labels!) reaches <code>59.2%</code> (+2.0 pp over gated No-Bias).
             </p>
             <figure class="figure-card" style="margin-top:0.8rem">
               <img src="assets/figures/fig_halp_9models_comparison.png" alt="Comparison against HALP across all 8 official HALP models and 6 datasets" loading="lazy" />
               <figcaption class="figure-caption">
-                <strong>Figure 7 &mdash; All-8-model HALP-Bench comparison (10,800 total evaluations).</strong>
-                Zero-shot COCO heads beat supervised HALP early refusal on every model while keeping 100% answer coverage; HALP-gated <code>halhead</code> exceeds Baseline on AMBER, POPE, MME, and HaloQuest.
+                <strong>Figure 7 &mdash; All-8-model HALP-Bench evaluation (see revised paper Table 3 &amp; Table 13 for strictly nested, image-grouped CV metrics including selective accuracy, coverage, AURC, and gated No-Bias controls).</strong>
                 <span class="zoom-hint">Click to zoom</span>
               </figcaption>
             </figure>
@@ -510,13 +541,15 @@
 
           <div class="tab-panel" id="tab-med">
             <p>
-              Applying frozen COCO heads <strong>zero-shot (0 medical data)</strong> across <strong>1,006 clinical VQA queries</strong> (VQA-RAD, SLAKE, PathVQA) and 5 VLMs including <strong>MedGemma-1.5-4B</strong> cuts clinical false positives by <strong>40.7%</strong> (up to 83.3% on Qwen2.5-VL and 30.8% on MedGemma-1.5 via 3 Gemma-3 COCO heads). HALP-gated <code>halhead</code> reaches <strong>67.7%</strong> mean accuracy vs. 66.5% Baseline and 51.1% HALP (+16.6 pp at 100% coverage). Crucially, under general&rarr;medical domain shift, HALP&rsquo;s supervised MLP probe suffers severe AUROC collapse (<code>0.784 &rarr; 0.643</code> on Qwen2.5-VL; <code>0.756 &rarr; 0.575</code> on LLaVA-1.5), trailing zero-shot <code>halhead</code> by <strong>26.8&ndash;30.3 pp</strong>.
+              Applying frozen COCO heads <strong>zero-shot (0 medical data)</strong> across <strong>1,006 clinical VQA queries</strong> (VQA-RAD, SLAKE, PathVQA) and 5 VLMs reveals a clear <strong>specificity vs. recall trade-off</strong> that we report with full confusion-matrix harm accounting: mean specificity jumps <strong>+12.6 pp</strong> (<code>58.5% &rarr; 71.1%</code>, 40.7% relative FP elimination), <em>but</em> unconditional full-coverage accuracy drops from <code>66.5% &rarr; 63.0%</code> due to substantial recall loss (sensitivity <code>74.9% &rarr; 54.6%</code>, mean <strong>103.6 new false negatives</strong>/model). Drops are sharpest on conservative models (<strong>Qwen2.5-VL-7B</strong> <code>69.6% &rarr; 61.9%</code>, 143 new FNs; <strong>Qwen3-VL-8B</strong> <code>75.0% &rarr; 68.3%</code>, 101 new FNs), while high-FPR <strong>Gemma-3-4B</strong> improves (<code>60.0% &rarr; 62.0%</code>). Under strictly nested grouped CV, HALP refusal achieves <strong>81.5% selective accuracy</strong> at 47.0% coverage; HALP-gated <code>halhead</code> recovers to <code>65.4%</code> (cutting new FNs by ~40%), while HALP-gated simple No-Bias reaches <code>67.0%</code> on purely binary clinical VQA.
+            </p>
+            <p>
+              <strong>Gemma-3 &rarr; MedGemma-1.5 Transfer Controls (<em>N = 1,006</em>):</strong> Running COCO-only discovery directly on <strong>MedGemma-1.5-4B</strong> (zero medical data) recovers <strong>2/3 identical heads</strong> to Gemma-3-4B (<code>L9H3, L13H4</code> + <code>L11H6</code>), reaching <code>71.67%</code> accuracy (&minus;0.89 pp vs. 72.56% Base, CI <code>[&minus;3.18, +1.49]</code>, specificity <code>71.7%</code> vs. <code>58.3%</code>, 81 new FNs), outperforming transferred Gemma-3 (<code>70.28%</code>, 101 new FNs), present-object visual heads (<code>66.70%</code>, &minus;5.86 pp, 169 new FNs), and random layer-matched heads (mean <code>69.09%</code>, collapsing specificity to <code>49.3%</code> with 64&ndash;96 new FPs in 2/3 seeds).
             </p>
             <figure class="figure-card" style="margin-top:0.8rem">
               <img src="assets/figures/fig_medical_generalization.png" alt="Zero-shot COCO-to-Medical generalization across VQA-RAD, SLAKE, and PathVQA" loading="lazy" />
               <figcaption class="figure-caption">
-                <strong>Figure 8 &mdash; Quantitative zero-shot COCO-to-Medical generalization (N = 1,006 clinical queries).</strong>
-                Zero-shot COCO heads reduce false-positive hallucinations by 38%&ndash;47% across radiology and pathology modalities without a single medical training image.
+                <strong>Figure 8 &mdash; Zero-shot COCO-to-Medical generalization (N = 1,006 clinical queries; full TP/TN/FP/FN, Sensitivity, Specificity, New FNs, and nested CV in revised paper Tables 14&ndash;15).</strong>
                 <span class="zoom-hint">Click to zoom</span>
               </figcaption>
             </figure>
@@ -524,18 +557,17 @@
 
           <div class="tab-panel" id="tab-meda">
             <p>
-              We also compared strictly <strong>zero-medical-data <code>halhead</code></strong> against <strong>MEDA</strong> (Wang et al., ICML 2026)—which requires ~1,000 clinical calibration pairs, GPT-4 report decomposition, and Radiopaedia/EyeWiki databases to steer <em>K=32</em> heads—across 4 MEDA models on exact MedHEval (SLAKE, VQA-RAD, IU-Xray) and Harvard-FairVLMed splits:
+              We compared <strong>zero-medical-data <code>halhead</code></strong> against <strong>MEDA</strong> (Wang et al., ICML 2026) across 4 MEDA models on exact MedHEval and live Harvard-FairVLMed splits, reporting both gains and failures transparently:
             </p>
             <ul>
-              <li><strong>LLaVA-Next-8B &times; IU-Xray (n = 2,017):</strong> Masking just <strong>2 COCO heads (0.19%, 16&times; sparser than MEDA)</strong> boosts accuracy by <strong>+10.36 pp</strong> (<code>43.38% &rarr; 53.74%</code>), pathology (<code>type_3</code>) accuracy by <strong>+14.34 pp</strong>, and F1 by +2.11 pp while cutting false positives <strong>&minus;28.6%</strong> (<code>755 &rarr; 539</code>), with gains on all three radiology sets.</li>
-              <li><strong>Qwen2.5-VL-7B &times; IU-Xray:</strong> 7 COCO heads lift <em>both</em> true positives (<code>224 &rarr; 234</code>) and true negatives (<code>959 &rarr; 972</code>), cutting FPs by <strong>&minus;76.5%</strong> (<code>17 &rarr; 4</code>); CheXagent-8b (3 heads) gains across splits with zero regressions.</li>
-              <li><strong>LLaVA-Med-1.5 &amp; Live Harvard-FairVLMed (n = 500):</strong> 12 COCO heads in <code>L9&ndash;L14</code> match MEDA&rsquo;s SLAKE F1 (<code>59.06%</code> vs. <code>59.0%</code>) with zero medical data (while MEDA&rsquo;s Radiopaedia+GPT-4 steering still leads on knowledge-heavy IU-Xray/VQA-RAD). Executing MEDA&rsquo;s official code live on Harvard-FairVLMed exposes <strong>0% exact head overlap</strong> (<code>0/12</code> vs. <code>32</code>; <code>L9&ndash;L14</code> vs. <code>L12&ndash;L30</code>) and shows that MEDA&rsquo;s additive steering collapses specificity (<code>50.0% &rarr; 18.6%</code> at &alpha;=5; and <code>33.3% &rarr; 23.8%</code> even at milder &alpha;=3), whereas zero-med <code>halhead</code> improves <em>both</em> accuracy and specificity.</li>
+              <li><strong>LLaVA-Next-8B &times; IU-Xray (n = 2,017):</strong> Masking just <strong>2 COCO heads (0.19%, 16&times; sparser than MEDA)</strong> boosts accuracy by <strong>+10.36 pp</strong> (<code>43.38% &rarr; 53.74%</code>), pathology (<code>type_3</code>) by <strong>+14.34 pp</strong>, and F1 by +2.11 pp while cutting FPs <strong>&minus;28.6%</strong> (<code>755 &rarr; 539</code>).</li>
+              <li><strong>Qwen2.5-VL-7B:</strong> Gains on IU-Xray (<code>+0.94 pp</code> ACC, <code>+2.15</code> F1, FPs <code>17 &rarr; 4</code>), <em>but suffers adverse F1 drops on SLAKE (<code>44.76 &rarr; 33.59</code>) and VQA-RAD (<code>51.90 &rarr; 44.78</code>)</em> due to recall loss on a conservative baseline.</li>
+              <li><strong>LLaVA-Med-1.5 &amp; Paired Live Harvard-FairVLMed Audit (n = 500, 86% Yes):</strong> On LLaVA-Med-1.5, the Top-12 variant (target-informed budget sweep, vs. frozen 3H subset) reaches 59.06% SLAKE F1, while supervised MEDA leads on knowledge-heavy IU-Xray/VQA-RAD. On live Harvard-FairVLMed, <code>halhead</code> and MEDA share <strong>0% exact head overlap</strong> (<code>L9&ndash;L14</code> vs. <code>L12&ndash;L30</code>); <code>halhead</code> differs <em>non-significantly</em> from baseline (<code>+0.20 pp = 1/500</code> under MEDA&rsquo;s scorer; <code>+0.00 pp</code>, CI <code>[&minus;1.01, +0.86]</code> under strict prefix parsing, retaining 403/406 exact baseline TPs at 94.2% sensitivity), whereas MEDA collapses specificity (<code>50.0% &rarr; 18.6%</code>, BalAcc <code>72.2% &rarr; 59.2%</code>) and combining both (<code>88.0%</code>) shows no complementarity.</li>
             </ul>
             <figure class="figure-card" style="margin-top:0.8rem">
               <img src="assets/figures/fig_meda_comparison.png" alt="Zero-medical-data halhead vs official MEDA across 4 models and circuit overlap" loading="lazy" />
               <figcaption class="figure-caption">
-                <strong>Figure 9 &mdash; Zero-medical-data <code>halhead</code> vs. official MEDA.</strong>
-                (a) Accuracy gains across 4 MEDA models using strictly natural-image COCO heads. (b) Circuit disjointness on LLaVA-Med-1.5: <code>halhead</code> targets mid-decoder visual-routing heads (<code>L9&ndash;L14</code>) with <strong>0% exact head overlap</strong> against MEDA&rsquo;s late-decoder clinical steering heads (<code>L12&ndash;L30</code>).
+                <strong>Figure 9 &mdash; Zero-medical-data <code>halhead</code> vs. official MEDA (full paired confusion-matrix audit in revised paper Tables 17&ndash;19).</strong>
                 <span class="zoom-hint">Click to zoom</span>
               </figcaption>
             </figure>
@@ -543,30 +575,30 @@
         </div>
       </section>
 
-      <!-- SECTION 9 -->
+      <!-- SECTION 10 -->
       <section id="limitations">
-        <div class="section-tag">09 &middot; Transparency &amp; Responsible Research</div>
+        <div class="section-tag">10 &middot; Transparency &amp; Responsible Research</div>
         <h2>Honest Limitations &amp; Safety Considerations</h2>
         <div class="callout amber">
           <div class="callout-title">Limitations to Keep in Mind</div>
           <p>
-            (1) Our open-ended CHAIR benchmark evaluates <em>n = 24</em> held-out images per model across five dense VLMs.
-            (2) Unconditional zero-shot visual-head masking can conservatively lower recall on low-hallucination or histopathology models—a trade-off cleanly resolved by <strong>HALP-gated activation</strong>.
-            (3) On heavily domain-fine-tuned medical VLMs answering knowledge-intensive diagnostic questions, external clinical knowledge steering (like MEDA) remains complementary to zero-shot visual-routing control.
-            (4) Exact layer-prefix DFS scales practically to <em>M &le; 12</em> candidate heads and requires white-box access to attention layers.
+            (1) <strong>Scaled open-ended captioning:</strong> Binary-discovered presets yield small, statistically non-significant changes on unselected <em>N = 331</em> CHAIR captions (&Delta;CHAIR<sub>s</sub> = &minus;0.6 to &minus;0.9 pp), showing that multi-sentence generative hallucinations recruit broader circuits.
+            (2) <strong>Architectural heterogeneity:</strong> Unlike Qwen2.5/3-VL (which cleanly invert to &ldquo;Yes&rdquo; on negated absent queries), Gemma-3-4B&rsquo;s 3-head preset exhibits a mixed visual-proposition and affirmative-response mechanism on negated Yes/No.
+            (3) <strong>Clinical recall harms:</strong> Unconditional zero-shot masking reduces sensitivity on conservative VLMs (101&ndash;143 new FNs on Qwen2.5/3-VL clinical VQA; lower SLAKE F1), making domain-calibrated selective gating essential before clinical deployment; medical-fine-tuned models still benefit from domain steering on knowledge-heavy queries.
+            (4) <strong>Scope &amp; access:</strong> Exact 2<sup>M</sup> search optimizes within a local pool (<em>M &le; 12</em>), requires white-box attention access, and latency (1.00&times;&ndash;1.02&times;) was benchmarked on single-step verification.
           </p>
         </div>
         <div class="callout red">
           <div class="callout-title">Dual-Use &amp; Safety Note</div>
           <p>
-            While <code>halhead</code> suppresses visual hallucinations at ~1.0&times; cost for safer deployment, our bidirectional <code>+&beta;</code> analysis shows that amplifying the exact same sparse heads can deliberately induce false positives in switch-like models (Gemma-3, Qwen4). We report this strictly to support mechanistic safety auditing and recommend protecting inference-time model hooks in production systems.
+            Because unconditional head masking can suppress true positives (increasing false negatives in clinical imaging), it should not be deployed autonomously in medical settings without calibrated gating and human oversight. Conversely, our bidirectional <code>+&beta;</code> tests show that amplifying the same sparse heads can induce false positives in switch-like models (Gemma-3, Qwen4); we document this strictly for mechanistic safety auditing and advise restricting inference-time hook access in deployed systems.
           </p>
         </div>
       </section>
 
       <!-- SECTION 10 -->
       <section id="quickstart">
-        <div class="section-tag">10 &middot; Open-Source Library &amp; Citation</div>
+        <div class="section-tag">11 &middot; Open-Source Library &amp; Citation</div>
         <h2>Try <code>halhead</code> (v0.3.0) in 5 Lines of Python</h2>
         <p>
           We packaged the entire discovery, exact 2<sup>M</sup> Shapley search, spatial attention heatmap tracing, CLI, and interactive FastAPI web demo into a standalone Python library supporting dense, cross-attention, hybrid GatedDeltaNet, and medical VLMs:
