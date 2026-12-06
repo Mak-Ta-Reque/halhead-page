@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hallucination-HeadFinder (halhead) — Research Blog & Detailed Findings</title>
+  <meta name="description" content="Discovering and combinatorially separating hallucination-routing attention heads across 17 dense, hybrid GatedDeltaNet, and medical Vision-Language Models." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Source+Serif+4:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="progress-bar"></div>
+
+  <!-- Sticky Navigation -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#">
+        <span class="brand-badge">halhead</span>
+        <span>Hallucination-HeadFinder</span>
+      </a>
+      <nav class="top-links">
+        <a href="#discovery">The Surprise</a>
+        <a href="#method">Method</a>
+        <a href="#ablation">Step Ablation</a>
+        <a href="#visual-proof">Heatmaps &amp; Videos</a>
+        <a href="#hybrid">Hybrid Law</a>
+        <a href="#generalization">Medical &amp; MEDA</a>
+        <a class="btn-pill" href="assets/paper/halhead_paper.pdf" target="_blank">Read PDF</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="eyebrow">Research Blog &amp; Technical Report &middot; 17 VLMs (2.2B&ndash;35B) &middot; Dense, Hybrid &amp; Medical</div>
+      <h1>Hallucination-HeadFinder: Discovering and Isolating the Tiny Visual Circuit Behind VLM Hallucinations</h1>
+      <p class="hero-subtitle">
+        When a Vision&ndash;Language Model confidently claims to see an object—or a medical pathology—that is not in the image, is it ignoring the image?
+        Across <strong>17 VLMs spanning ten architecture families</strong>, we uncover the opposite mechanism: fewer than <strong>3% of attention heads</strong> actively stare at image patches and vote &ldquo;Yes&rdquo; on absent objects—and we can surgically isolate and turn them off at <strong>~1.0&times; inference speed</strong> with zero retraining.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="assets/paper/halhead_paper.pdf" target="_blank">&#128196; Read Full Paper (PDF, 22 pp.)</a>
+        <a class="btn btn-secondary" href="#visual-proof">&#128293; Jump to Medical &amp; Normal Heatmaps</a>
+        <a class="btn btn-secondary" href="#quickstart">&#9889; Quickstart &amp; BibTeX</a>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-val accent-blue">+61.7 pp</div>
+          <div class="kpi-label">Mean selectivity across 5 dense VLMs at <strong>~1.0&times; latency</strong> (vs. +0.8 pp VCD at 2.0&times;, +7.5 pp PAI)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-val accent-green">95.8%</div>
+          <div class="kpi-label">Held-out hallucinations eliminated on Qwen3-VL-8B by masking just <strong>2.8% of heads</strong> (0.0% broken outputs)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-val">100%</div>
+          <div class="kpi-label">Of top hallucination heads live strictly in <strong>Full-Attention</strong> layers in 27B&ndash;35B hybrid GatedDeltaNet VLMs</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-val accent-teal">0 Med Data</div>
+          <div class="kpi-label">COCO-discovered heads cut clinical FPs by <strong>40.7%</strong> &amp; lift LLaVA-Next-8B &times; IU-Xray by <strong>+10.36 pp</strong> (2 heads)</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content with Sticky Sidebar TOC -->
+  <div class="page-layout">
+    <aside class="toc" aria-label="Table of Contents">
+      <div class="toc-title">On This Page</div>
+      <ul>
+        <li><a href="#discovery">1. The Core Surprise</a></li>
+        <li><a href="#method">2. How halhead Works (4 Steps)</a></li>
+        <li><a href="#ablation">3. Proof Every Step Matters</a></li>
+        <li><a href="#roles">4. Hidden Fact-Checker Heads</a></li>
+        <li><a href="#benchmark">5. Unified 5-VLM &amp; CHAIR Results</a></li>
+        <li><a href="#visual-proof">6. Visual Proof: Heatmaps &amp; Videos</a></li>
+        <li><a href="#hybrid">7. Hybrid Full-Attention Law</a></li>
+        <li><a href="#generalization">8. HALP-Bench, Medical &amp; MEDA</a></li>
+        <li><a href="#limitations">9. Honest Limitations &amp; Safety</a></li>
+        <li><a href="#quickstart">10. Code Quickstart &amp; Citation</a></li>
+      </ul>
+    </aside>
+
+    <main class="article">
+
+      <!-- SECTION 1 -->
+      <section id="discovery">
+        <div class="section-tag">01 &middot; The Core Surprise</div>
+        <h2>VLMs Don&rsquo;t Just Ignore Images When They Hallucinate&mdash;A Tiny Visual Circuit Actively Fabricates Evidence</h2>
+        <p>
+          Modern Vision&ndash;Language Models (VLMs) like <strong>Qwen-VL</strong>, <strong>Gemma-3</strong>, <strong>LLaVA</strong>, and clinical models like <strong>MedGemma-1.5</strong> are remarkably capable at describing scenes and answering medical questions. Yet they still suffer from <em>object hallucination</em>: confidently claiming that an absent bicycle, dining table, or lung pathology is clearly visible in the image.
+        </p>
+        <p>
+          Almost all existing training-free defenses assume hallucinations happen because of <strong>visual neglect</strong>: the language model gets lazy, stops looking at the image, and guesses from text statistics. Because of that assumption, prior methods try to <em>amplify all visual attention</em> (like PAI) or <em>suppress low-visual / text-biased heads</em> (like SPIN).
+        </p>
+
+        <div class="compare-grid">
+          <div class="compare-card">
+            <h4>&#10060; The Common Assumption (Visual Neglect)</h4>
+            <p>
+              &ldquo;The model hallucinated a <em>bowl</em> because it stopped paying attention to the image and relied on language habits. Let&rsquo;s boost visual attention everywhere or mute text-only heads.&rdquo;
+            </p>
+          </div>
+          <div class="compare-card ours">
+            <h4>&#9989; What Actually Happens (Active False Grounding)</h4>
+            <p>
+              A tiny, reproducible circuit of <strong>high-visual-attention heads (&lt;3% of the model)</strong> actively locks onto image patches and votes strongly <strong>&ldquo;Yes&rdquo;</strong> for absent objects. Gently muting only their visual keys (<code>-&beta;</code>) erases hallucinations while leaving language fluent and honest vision intact.
+            </p>
+          </div>
+        </div>
+
+        <p>
+          To test how concentrated this circuit is, we rank every attention head in <strong>Qwen3-VL-8B</strong> (1,152 total heads) and mask just the top few heads&rsquo; attention to image tokens. Masking just <strong>32 heads (2.8% of the model)</strong> eliminates <strong>95.8% of held-out hallucinations</strong> (Relative Knockout Credit <code>RKC = +0.932</code> vs. <code>+0.024</code> for layer-matched random heads) with <strong>0.0% broken outputs</strong>, and transfers cleanly to multi-panel 2&times;2 grids (<code>H-Grid-RKC = +0.927</code>).
+        </p>
+
+        <figure class="figure-card">
+          <img src="assets/figures/fig1_causal_sweep.png" alt="Sparse causal hallucination control sweep on Qwen3-VL-8B" loading="lazy" />
+          <figcaption class="figure-caption">
+            <strong>Figure 1 &mdash; Less than 3% of attention heads control object hallucinations on Qwen3-VL-8B.</strong>
+            Masking just 32 discovered heads (2.8% of 1,152) eliminates 95.8% of held-out hallucinations with 0.0% broken readouts, while blocking 32 random heads in the exact same layers eliminates only 0.6%.
+            <span class="zoom-hint">Click to zoom</span>
+          </figcaption>
+        </figure>
+      </section>
+
+      <!-- SECTION 2 -->
+      <section id="method">
+        <div class="section-tag">02 &middot; Methodology</div>
+        <h2>How <code>halhead</code> Works in Four Simple, Training-Free Steps</h2>
+        <p>
+          <strong>Hallucination-HeadFinder (<code>halhead</code>)</strong> requires <em>no fine-tuning, no extra neural modules, and zero target-domain labels</em>. It works on any frozen VLM whose attention scores can be read and edited during a forward pass:
+        </p>
+
+        <figure class="figure-card">
+          <img src="assets/figures/fig_method_overview.png" alt="Six-step visual methodological overview of halhead" loading="lazy" />
+          <figcaption class="figure-caption">
+            <strong>Figure 2 &mdash; Step-by-step overview of <code>halhead</code>.</strong>
+            (1) Build leak-free zero-reuse 1&times;4 contrastive strips; (2) query with &ldquo;Where is the {w}?&rdquo; to extract token-span visual mass; (3) rank heads by excess visual mass <em>E<sub>l,h</sub></em>; (4) apply linear pre-softmax masking (&minus;&beta;) strictly on visual keys; (5) separate drivers, shared vision heads, and fact-checkers via lossless exact 2<sup>M</sup> Shapley search; and (6) mask only the separated driver subset <em>S*</em> (&lt;3% of heads) at ~1.0&times; inference speed.
+            <span class="zoom-hint">Click to zoom</span>
+          </figcaption>
+        </figure>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-head"><span class="step-num">1</span><h4>Zero-Reuse 1&times;4 Contrastive Strips</h4></div>
+            <p>
+              Take a single image crop where the model falsely insists an absent object (say, a <em>bowl</em>) is present, and place it into a 1&times;4 strip beside three clean distractor crops that also contain no bowl. Each hallucinated image is used <strong>at most once</strong> and balanced across slots 0&ndash;3, eliminating data leakage and reuse artifacts.
+            </p>
+            <div class="formula-pill">Strip C_s = (I_{s,0}, I_{s,1}, I_{s,2}, I_{s,3}), target slot k_s &isin; {0,1,2,3}</div>
+          </div>
+
+          <div class="step-card">
+            <div class="step-head"><span class="step-num">2</span><h4>Referring Query &amp; Excess-Mass Contrast</h4></div>
+            <p>
+              Ask <code>&ldquo;Where is the bowl?&rdquo;</code> Since no bowl exists in any panel, an honest head has no reason to favor panel <em>k<sub>s</sub></em> over the 3 distractors (25% chance). Any head consistently pouring far more attention onto panel <em>k<sub>s</sub></em> (often 66%+) is actively fabricating visual evidence. Subtracting distractor mass removes background sinks.
+            </p>
+            <div class="formula-pill">E_{l,h} = mean_s [ m_{l,h}(k_s) &minus; (1/3) &sum;_{p &ne; k_s} m_{l,h}(p) ]</div>
+          </div>
+
+          <div class="step-card">
+            <div class="step-head"><span class="step-num">3</span><h4>Pre-Softmax Visual-Key Masking (&minus;&beta;)</h4></div>
+            <p>
+              Zeroing out an entire head destroys text-to-text syntax. Instead, we subtract a constant <code>&beta;</code> solely from pre-softmax attention logits on <strong>image tokens</strong> <code>V</code>. Because <code>e<sup>&minus;15</sup> &approx; 3&times;10<sup>&minus;7</sup></code> (and even <code>&beta;=5&ndash;6</code> removes &gt;98% of visual mass), the head&rsquo;s camera shuts off while language processing stays 100% intact.
+            </p>
+            <div class="formula-pill">A_tilde = softmax( QK^T / &radic;d_k + M_causal &minus; &beta; &middot; 1[head &isin; S &and; key &isin; V] )</div>
+          </div>
+
+          <div class="step-card">
+            <div class="step-head"><span class="step-num">4</span><h4>Exact 2<sup>M</sup> Combinatorial Shapley Separation</h4></div>
+            <p>
+              Not every high-attention head is guilty! Caching hidden states before the earliest candidate layer lets us evaluate <strong>every single subset</strong> of the top <em>M &le; 12</em> heads (256&ndash;4,096 teams) in 4&ndash;16 minutes with <strong>zero approximation error</strong> (<code>max|&Delta;P| = 0.000000</code>), yielding exact Shapley scores that isolate pure hallucination drivers <em>S*</em>.
+            </p>
+            <div class="formula-pill">&Delta;_Sel(S) = HFR(S) &minus; (1 &minus; CleanPos(S)), &nbsp; &phi;_Sel = &phi;_Hal &minus; &phi;_Clean</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 3 -->
+      <section id="ablation">
+        <div class="section-tag">03 &middot; Step-by-Step Component Ablation</div>
+        <h2>Proof That Every Single Stage of the Methodology Strictly Improves the Final Score</h2>
+        <p>
+          A fair question for any multi-stage method is: <em>are all four stages genuinely necessary, or could we drop one without losing accuracy?</em>
+          We ablated <strong>every single step</strong> of <code>halhead</code> across all five dense VLMs (<strong>Gemma-3-4B</strong>, <strong>LLaVA-1.5-7B</strong>, <strong>Qwen2.5-VL-7B</strong>, <strong>Qwen3-VL-4B</strong>, and <strong>Qwen3-VL-8B</strong>) on the <em>exact same</em> held-out split (360 total queries, matched head budget <em>k</em>). Removing or replacing <strong>any</strong> stage consistently hurts selectivity:
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Stage</th>
+                <th>What We Ablated / Replaced</th>
+                <th class="num">HalElim &uarr;</th>
+                <th class="num">CleanPos &uarr;</th>
+                <th class="num">TN &uarr;</th>
+                <th class="num">Selectivity Gap &uarr;</th>
+                <th class="num">&Delta; vs. Full</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="badge-stage">Stage 1</span></td>
+                <td>No discovery (Random Layer-Matched, 5&times;)</td>
+                <td class="num">3.2%</td>
+                <td class="num">99.3%</td>
+                <td class="num">99.7%</td>
+                <td class="num"><div class="bar-cell"><div class="mini-bar-bg"><div class="mini-bar-fill low" style="width:4%"></div></div><span>+2.5 pp</span></div></td>
+                <td class="num delta-neg">&minus;59.2 pp</td>
+              </tr>
+              <tr>
+                <td><span class="badge-stage">Stage 1</span></td>
+                <td>Present-object visual strips (no hallucination discovery)</td>
+                <td class="num">65.0%</td>
+                <td class="num">79.2%</td>
+                <td class="num">100.0%</td>
+                <td class="num"><div class="bar-cell"><div class="mini-bar-bg"><div class="mini-bar-fill" style="width:71%"></div></div><span>+44.2 pp</span></div></td>
+                <td class="num delta-neg">&minus;17.5 pp</td>
+              </tr>
+              <tr class="group-sep">
+                <td><span class="badge-stage">Stage 2</span></td>
+                <td>Opposite target (Low-Vis / text-bias suppression)</td>
+                <td class="num">1.7%</td>
+                <td class="num">99.2%</td>
+                <td class="num">100.0%</td>
+                <td class="num"><div class="bar-cell"><div class="mini-bar-bg"><div class="mini-bar-fill low" style="width:2%"></div></div><span>+0.8 pp</span></div></td>
+                <td class="num delta-neg">&minus;60.8 pp</td>
+              </tr>
+              <tr>
+                <td><span class="badge-stage">Stage 2</span></td>
+                <td>Bare-word prompt (<code>&ldquo;{w}&rdquo;</code> instead of <code>&ldquo;Where is the {w}?&rdquo;</code>)</td>
+                <td class="num">47.5%</td>
+                <td class="num">85.8%</td>
+                <td class="num">100.0%</td>
+                <td class="num"><div class="bar-cell"><div class="mini-bar-bg"><div class="mini-bar-fill" style="width:54%"></div></div><span>+33.3 pp</span></div></td>
+                <td class="num delta-neg">&minus;28.3 pp</td>
+              </tr>
+              <tr>
+                <td><span class="badge-stage">Stage 2</span></td>
+                <td>Raw attention mass (no distractor subtraction)</td>
+                <td class="num">54.2%</td>
+                <td class="num">82.5%</td>
+                <td class="num">100.0%</td>
+                <td class="num"><div class="bar-cell"><div class="mini-bar-bg"><div class="mini-bar-fill" style="width:59%"></div></div><span>+36.7 pp</span></div></td>
+                <td class="num delta-neg">&minus;25.0 pp</td>
+              </tr>
+              <tr class="group-sep">
+                <td><span class="badge-stage">Stage 3</span></td>
+                <td>Reversed sign (<code>+&beta; = +8</code> visual amplification on <em>S*</em>)</td>
+                <td class="num">0.8%</td>
+                <td class="num">100.0%</td>
+                <td class="num">90.8%</td>
+                <td class="num"><div class="bar-cell"><div class="mini-bar-bg"><div class="mini-bar-fill low" style="width:2%"></div></div><span>+0.8 pp</span></div></td>
+                <td class="num delta-neg">&minus;60.8 pp</td>
+              </tr>
+              <tr>
+                <td><span class="badge-stage">Stage 3</span></td>
+                <td>Weaker masking (<code>&minus;&beta; = &minus;8</code> instead of <code>&minus;15</code> on <em>S*</em>)</td>
+                <td class="num">77.5%</td>
+                <td class="num">80.8%</td>
+                <td class="num">100.0%</td>
+                <td class="num"><div class="bar-cell"><div class="mini-bar-bg"><div class="mini-bar-fill" style="width:94%"></div></div><span>+58.3 pp</span></div></td>
+                <td class="num delta-neg">&minus;3.3 pp</td>
+              </tr>
+              <tr>
+                <td><span class="badge-stage">Stage 3</span></td>
+                <td>Full-head zeroing (<code>o_proj = 0</code>, destroying text attention)</td>
+                <td class="num">83.3%</td>
+                <td class="num">75.0%</td>
+                <td class="num">100.0%</td>
+                <td class="num"><div class="bar-cell"><div class="mini-bar-bg"><div class="mini-bar-fill" style="width:94%"></div></div><span>+58.3 pp</span></div></td>
+                <td class="num delta-neg">&minus;3.3 pp</td>
+              </tr>
+              <tr class="group-sep">
+                <td><span class="badge-stage">Stage 4</span></td>
+                <td>Greedy Top-<em>k</em> by <em>E<sub>l,h</sub></em> (no Shapley separation)</td>
+                <td class="num">82.5%</td>
+                <td class="num">75.0%</td>
+                <td class="num">100.0%</td>
+                <td class="num"><div class="bar-cell"><div class="mini-bar-bg"><div class="mini-bar-fill" style="width:93%"></div></div><span>+57.5 pp</span></div></td>
+                <td class="num delta-neg">&minus;4.2 pp</td>
+              </tr>
+              <tr>
+                <td><span class="badge-stage">Stage 4</span></td>
+                <td>Individual Shapley Top-<em>k</em> (ignores joint 2<sup>M</sup> interactions)</td>
+                <td class="num">90.0%</td>
+                <td class="num">65.0%</td>
+                <td class="num">100.0%</td>
+                <td class="num"><div class="bar-cell"><div class="mini-bar-bg"><div class="mini-bar-fill" style="width:89%"></div></div><span>+55.0 pp</span></div></td>
+                <td class="num delta-neg">&minus;6.7 pp</td>
+              </tr>
+              <tr>
+                <td><span class="badge-stage">Stage 4</span></td>
+                <td>No fact-checker / shared exclusion (<em>S* &cup; E</em>)</td>
+                <td class="num">76.7%</td>
+                <td class="num">69.2%</td>
+                <td class="num">100.0%</td>
+                <td class="num"><div class="bar-cell"><div class="mini-bar-bg"><div class="mini-bar-fill" style="width:74%"></div></div><span>+45.8 pp</span></div></td>
+                <td class="num delta-neg">&minus;15.8 pp</td>
+              </tr>
+              <tr class="highlight-row group-sep">
+                <td><span class="badge-stage full">Full</span></td>
+                <td><strong>Full <code>halhead</code> (Stages 1 + 2 + 3 + 4)</strong></td>
+                <td class="num">80.8%</td>
+                <td class="num">80.8%</td>
+                <td class="num">100.0%</td>
+                <td class="num"><div class="bar-cell"><div class="mini-bar-bg"><div class="mini-bar-fill best" style="width:100%"></div></div><span>+61.7 pp</span></div></td>
+                <td class="num delta-pos">Best (ref.)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout green">
+          <div class="callout-title">Key Takeaway from the Step-by-Step Ablation</div>
+          <p>
+            Every stage earns its place: hallucination strips beat standard visual strips on <strong>5/5 models (+17.5 pp)</strong>; the referring prompt and distractor subtraction add <strong>+25.0 to +28.3 pp</strong>; masking visual keys only beats full-head output zeroing by <strong>+3.3 pp</strong> and saves <strong>+5.8 pp</strong> of clean-positive recall; and exact 2<sup>M</sup> combinatorial separation beats greedy top-<em>k</em> (+4.2 pp), individual Shapley (+6.7 pp), and unexcluded sets (+15.8 pp).
+          </p>
+        </div>
+      </section>
+
+      <!-- SECTION 4 -->
+      <section id="roles">
+        <div class="section-tag">04 &middot; Mechanistic Insight</div>
+        <h2>Why Greedy Top-<em>k</em> Fails: High-Attention Heads Play Three Opposite Roles</h2>
+        <p>
+          If you simply sort heads by how hard they stare at a hallucinated image and mask the top <em>k</em>, you make a costly mistake. Exact 2<sup>M</sup> Shapley attribution—and independent single-head direct logit attribution (<code>&Delta;logit(Yes &minus; No)</code>)—reveals that high-attention heads split into <strong>three opposite functional roles</strong> with <strong>100% logit-sign separation</strong> across all five dense VLMs:
+        </p>
+
+        <div class="role-grid">
+          <div class="role-card driver">
+            <span class="role-tag">&phi;_Hal &gt; 0, &phi;_Clean &approx; 0</span>
+            <h4>1. Hallucination Drivers</h4>
+            <p>
+              Example: <code>L15H2</code> (Qwen3-VL) or <code>L9H3</code> (Gemma-3, writing <strong>+4.69 logits</strong> on hallucinations vs. &minus;0.36 on real objects). All <strong>15/15</strong> separated drivers write positive &ldquo;Yes&rdquo; logits. <strong>Action: Mask these in <em>S*</em>.</strong>
+            </p>
+          </div>
+          <div class="role-card shared">
+            <span class="role-tag">&phi;_Hal &gt; 0, &phi;_Clean &gt; 0</span>
+            <h4>2. Shared Visual Heads</h4>
+            <p>
+              Example: <code>L11H2</code> (Gemma-3, writing +2.86 logits on real present objects) or <code>L43H22</code> (Qwen3.8-27B). Blocking these hurts genuine perception on clean images. <strong>Action: Preserve them.</strong>
+            </p>
+          </div>
+          <div class="role-card checker">
+            <span class="role-tag">&phi;_Hal &lt; 0 (Negative Logits!)</span>
+            <h4>3. Hidden Fact-Checkers</h4>
+            <p>
+              Example: <code>L17H24</code> (writing <strong>&minus;3.47</strong> in Qwen3-4B &amp; <strong>&minus;1.05</strong> in 8B) and <code>L19H8</code> in Qwen4-35B. They stare intently at patches specifically to verify and vote <strong>&ldquo;No&rdquo;</strong>! Greedy top-<em>k</em> accidentally benches them. <strong>Action: Never mask!</strong>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 5 -->
+      <section id="benchmark">
+        <div class="section-tag">05 &middot; Core Benchmark &amp; Open-Ended Captioning</div>
+        <h2>Unified Five-Model Benchmark &amp; Open-Ended CHAIR Captioning</h2>
+        <p>
+          Across all five dense VLMs under an identical held-out protocol (<em>n = 24</em> hallucinations, <em>24</em> clean positives, <em>24</em> clean negatives per model, 95% bootstrap CIs), <code>halhead</code> achieves <strong>+61.7 pp mean selectivity</strong> with <strong>100.0% true-negative accuracy</strong> and <strong>0.0% broken readouts</strong> at virtually zero latency overhead (<strong>1.00&times;&ndash;1.02&times;</strong>). In contrast, VCD averages only <code>+0.8 pp</code> at <strong>2.03&times; latency</strong> (and degrades Qwen3-VL-8B TN accuracy to 66.7%), PAI averages <code>+7.5 pp</code>, and SPIN-style low-visual suppression averages <code>+0.8 pp</code>.
+        </p>
+        <p>
+          Moving beyond binary Yes/No questions to <strong>open-ended 2&ndash;3 sentence captioning</strong> (80 COCO categories), <code>halhead</code> lowers sentence-level hallucinations (<code>CHAIR_s</code>) on <strong>4 of 5 models</strong> (reducing the 5-model mean from <code>50.8% &rarr; 45.8%</code>, while uniform visual amplification PAI worsens Qwen3-VL-8B to <code>66.7%</code>) and simultaneously <em>increases</em> mean ground-truth object recall (<code>48.4% &rarr; 49.8%</code>) with unchanged caption length (<code>34.0 &rarr; 34.2</code> words).
+        </p>
+
+        <figure class="figure-card">
+          <img src="assets/figures/fig_unified_5model_selectivity.png" alt="Unified 5-VLM benchmark, CHAIR open-ended captioning, and direct logit attribution proof" loading="lazy" />
+          <figcaption class="figure-caption">
+            <strong>Figure 3 &mdash; Unified 5-VLM selectivity, open-ended CHAIR captioning, and single-head logit proof.</strong>
+            (A) <code>halhead</code> reaches +61.7 pp mean selectivity at ~1.0&times; speed, outperforming VCD, PAI, low-visual suppression, random controls, and matched-<em>k</em> Greedy on 5/5 models. (B) Open-ended CHAIR<sub>s</sub> drops on 4/5 models while object recall rises. (C) Single-head direct logit attribution confirms 100% sign separation between separated drivers (+) and Shapley-flagged fact-checkers (&minus;).
+            <span class="zoom-hint">Click to zoom</span>
+          </figcaption>
+        </figure>
+      </section>
+
+      <!-- SECTION 6 -->
+      <section id="visual-proof">
+        <div class="section-tag">06 &middot; Qualitative Visual Proof</div>
+        <h2>Seeing the Removal: Medical &amp; Normal Attention Heatmaps (POPE &amp; CHAIR) + Live Videos</h2>
+        <p>
+          How does masking these heads look directly on the image? Below we visualize spatial attention heatmaps of the tracked COCO-discovered heads using a <strong>lower minimal-sufficient bias (&beta; &isin; {5, 6})</strong> rendered on a <strong>shared absolute color scale</strong> (anchored to each baseline panel&rsquo;s peak, with no independent per-panel min&ndash;max stretching).
+          On every affected baseline panel (red border), the hallucination heads light up localized false-grounding regions; after masking with <code>halhead</code> (green border), visual attention mass collapses to <code>0.000&ndash;0.005</code>, leaving the image <strong>completely clean</strong> while flipping hallucinations to &ldquo;No&rdquo; and removing absent objects or clinical pathologies from open-ended text.
+        </p>
+
+        <div class="tabs-wrapper">
+          <div class="tab-buttons" role="tablist">
+            <button class="tab-btn active" data-tab="tab-pope">10-Dataset POPE / Binary Grid (5 Medical + 5 Normal)</button>
+            <button class="tab-btn" data-tab="tab-chair">Open-Ended CHAIR &amp; Clinical Radiology Reports (&beta;=6)</button>
+            <button class="tab-btn" data-tab="tab-videos">Live Token-by-Token Demo Videos (.mp4)</button>
+          </div>
+
+          <div class="tab-panel active" id="tab-pope">
+            <figure class="figure-card" style="margin-top:0">
+              <img src="assets/figures/fig_qual_pope_medical_normal.png" alt="Qualitative POPE and binary verification attention heatmaps across 5 medical and 5 normal datasets" loading="lazy" />
+              <figcaption class="figure-caption">
+                <strong>Figure 4 &mdash; One verified example from EVERY medical and normal dataset (shared absolute scale, lower &minus;&beta;).</strong>
+                <em>Left (5 Medical Benchmarks, 0 Medical Data):</em> VQA-RAD, SLAKE, PathVQA (MedGemma-1.5-4B, 3 COCO heads, &beta;=5), IU-Xray (Qwen2.5-VL-7B, &beta;=6), and Harvard-FairVLMed retinal fundus (Qwen3-VL-8B, &beta;=5, where baseline false attention concentrates directly on the optic disc before clean removal).
+                <em>Right (5 Normal Benchmarks):</em> MSCOCO, POPE, AMBER, MME, and HallusionBench. Every baseline panel shows vivid false attention; every <code>halhead</code> panel looks 100% clean and fixes the prediction.
+                <span class="zoom-hint">Click to zoom</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <div class="tab-panel" id="tab-chair">
+            <figure class="figure-card" style="margin-top:0">
+              <img src="assets/figures/fig_qual_chair_medical_normal.png" alt="Qualitative open-ended CHAIR captioning and clinical radiology descriptions at beta=6" loading="lazy" />
+              <figcaption class="figure-caption">
+                <strong>Figure 5 &mdash; Open-ended generation at lower bias (&beta;=6, shared absolute scale).</strong>
+                <em>Top 2 rows (Medical, MedGemma-1.5-4B, 3 zero-shot COCO heads):</em> Cleanly removes false affirmations of absent <em>interstitial fibrosis</em> (Chest X-Ray) and absent <em>left apical pneumothorax</em> (VQA-RAD) while cleaning visual attention mass (0.20 &rarr; 0.001).
+                <em>Bottom 2 rows (Normal MSCOCO CHAIR, Qwen3-VL-8B):</em> Eliminates hallucinated <em>dining table</em> and <em>parked cars</em> from multi-sentence captions while preserving all present objects (<em>backpack, suitcase, train</em>).
+                <span class="zoom-hint">Click to zoom</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <div class="tab-panel" id="tab-videos">
+            <div class="video-grid">
+              <div class="video-card">
+                <h4>Medical Chest X-Ray &mdash; MedGemma-1.5-4B (3 Zero-Shot COCO Heads: L17H0, L9H3, L13H4)</h4>
+                <video controls loop muted playsinline preload="metadata">
+                  <source src="assets/videos/medgemma_cxr_actual_vs_hal.mp4" type="video/mp4" />
+                </video>
+                <p class="figure-caption">
+                  Token-by-token generation trace: masking just 3 natural-image COCO heads eliminates hallucinated <em>interstitial fibrosis</em> (<code>P(Yes): 0.993 &rarr; 0.023</code>) while keeping genuine <em>pulmonary opacities</em> completely untouched (<code>1.000 &rarr; 1.000</code>).
+                </p>
+              </div>
+              <div class="video-card">
+                <h4>Natural Scene (MSCOCO) &mdash; Qwen3-VL-8B (7 Separated Heads)</h4>
+                <video controls loop muted playsinline preload="metadata">
+                  <source src="assets/videos/qwen3_vl_8b_coco_actual_vs_hal.mp4" type="video/mp4" />
+                </video>
+              </div>
+              <div class="video-card">
+                <h4>Zero-Shot Radiology Transfer &mdash; Qwen3-VL-8B on Chest X-Ray</h4>
+                <video controls loop muted playsinline preload="metadata">
+                  <source src="assets/videos/qwen3_vl_8b_cxr_actual_vs_hal.mp4" type="video/mp4" />
+                </video>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 7 -->
+      <section id="hybrid">
+        <div class="section-tag">07 &middot; Frontier 27B&ndash;35B Hybrid Architectures</div>
+        <h2>The Universal Full-Attention Law &amp; Bidirectional Creation (+&beta;)</h2>
+        <p>
+          Next-generation 27B&ndash;35B VLMs like <strong>Qwen3.8-27B</strong> and <strong>Qwen4-35B-A3B</strong> (Sparse MoE with 4-stream Hyper-Connections) replace <strong>75% of Transformer layers</strong> (85.7% of all heads!) with linear-recurrence <strong>GatedDeltaNet</strong> layers. Where do hallucination circuits live when softmax attention is this rare?
+        </p>
+
+        <div class="callout teal">
+          <div class="callout-title">The Universal Full-Attention Law</div>
+          <p>
+            Across both frontier hybrid families, <strong>100% of top hallucination heads</strong> (all Top-228 in Qwen3.8-27B and all Top-88 in Qwen4-35B-A3B, peaking at Layer 19) reside <strong>exclusively in softmax full-attention / QSA layers</strong>. Independently zeroing top GatedDeltaNet heads yields only <strong>0.0%&ndash;6.2%</strong> elimination (matching random controls at 0.0%&ndash;3.1%). Intuitively, softmax attention acts like a <em>random-access 2D spatial map</em> that can jump directly to specific patches to fabricate an object, whereas linear recurrence compresses history into a fixed-size state.
+          </p>
+        </div>
+
+        <figure class="figure-card">
+          <img src="assets/figures/fig_hybrid_qwen38_qwen4.png" alt="Universal Full-Attention Law in Qwen3.8-27B and Qwen4-35B-A3B MoE" loading="lazy" />
+          <figcaption class="figure-caption">
+            <strong>Figure 6 &mdash; Universal Full-Attention Law in 27B&ndash;35B hybrid VLMs.</strong>
+            (A, C) All Top-228 heads in Qwen3.8-27B and Top-88 heads in Qwen4-35B-A3B live exclusively in full-attention / QSA layers. (B) Masking 32 FullAttn heads (1.2%) eliminates 87.5% of hallucinations vs. 6.2% for DeltaNet-only and 3.1% random. (D) Exact 1,024-subset Shapley on Qwen4 isolates fact-checker <code>L19H8</code> (&phi;<sub>Hal</sub> = &minus;0.074), lifting OOS elimination from 0.0% (all greedy prefixes) to 20.0% with 95.0% clean retention.
+            <span class="zoom-hint">Click to zoom</span>
+          </figcaption>
+        </figure>
+
+        <h3>Can Boosting (+&beta;) Deliberately <em>Create</em> Hallucinations?</h3>
+        <p>
+          Flipping the sign from <code>&minus;&beta;</code> to <code>+&beta; = +8.0</code> across all 256 subsets of the top-8 heads on verified clean-negative images exposes a crisp architectural split:
+        </p>
+        <ul>
+          <li><strong>Bidirectional Affirmative Switches (Gemma-3-4B &amp; Qwen4-35B-A3B):</strong> Boosting sparse head subsets manufactures false hallucinations on up to <strong>87.5%</strong> of clean negatives in Gemma-3-4B (<code>L11H2</code> alone creates 20.8%) and <strong>50.0%</strong> in Qwen4-35B-A3B using just 5 QSA heads (0.0% broken).</li>
+          <li><strong>Necessary Gates (Qwen3-VL-4B/8B &amp; Qwen3.8-27B):</strong> Boosting any of the 256 top-8 subsets creates at most <strong>&le; 4.2%</strong> hallucinations (requiring broader recruitment of <em>k=35</em> heads to reach 46.9% in Qwen3-VL-4B). This explains <em>why</em> uniform visual amplification (PAI) risks backfiring on switch-like architectures.</li>
+        </ul>
+      </section>
+
+      <!-- SECTION 8 -->
+      <section id="generalization">
+        <div class="section-tag">08 &middot; Out-of-Domain Generalization</div>
+        <h2>Zero-Shot Transfer to HALP-Bench, Clinical Medical VQA &amp; Direct Comparison Against MEDA</h2>
+        <p>
+          Do heads discovered on a handful of natural MSCOCO images generalize to completely unseen benchmarks, other model families, and high-stakes clinical imaging—with <strong>zero target-domain labels and zero medical training data</strong>? We tested three demanding external suites:
+        </p>
+
+        <div class="tabs-wrapper">
+          <div class="tab-buttons" role="tablist">
+            <button class="tab-btn active" data-tab="tab-halp">All-8 HALP-Bench (10,800 Evals)</button>
+            <button class="tab-btn" data-tab="tab-med">Clinical Medical VQA (1,006 Queries)</button>
+            <button class="tab-btn" data-tab="tab-meda">Zero-Med halhead vs. MEDA (ICML 2026)</button>
+          </div>
+
+          <div class="tab-panel active" id="tab-halp">
+            <p>
+              Across all <strong>8 official HALP models</strong> (+ LLaVA-1.5-7B) and all <strong>6 benchmarks</strong> (AMBER, POPE, MME, HallusionBench, HaloQuest, MathVista; <em>N = 1,200</em>/model), masking a mean of just <strong>3.6 COCO heads (0.42%)</strong> eliminates <strong>21.1%</strong> of false positives and beats supervised <strong>HALP</strong> early refusal by <strong>+13.8 pp</strong> effective accuracy (<code>58.8%</code> vs. <code>45.0%</code> at 56.4% coverage). Combining them—using HALP&rsquo;s probe as a selective gate to activate <code>halhead</code> instead of refusing (<strong>HALP-Gated <code>halhead</code></strong>)—reaches <strong>60.9% (+15.9 pp over HALP, 93.3% CleanPos retention, 100% coverage)</strong>, beating HALP on <strong>9/9 models</strong> and by <strong>+28.1 pp</strong> on HallusionBench.
+            </p>
+            <figure class="figure-card" style="margin-top:0.8rem">
+              <img src="assets/figures/fig_halp_9models_comparison.png" alt="Comparison against HALP across all 8 official HALP models and 6 datasets" loading="lazy" />
+              <figcaption class="figure-caption">
+                <strong>Figure 7 &mdash; All-8-model HALP-Bench comparison (10,800 total evaluations).</strong>
+                Zero-shot COCO heads beat supervised HALP early refusal on every model while keeping 100% answer coverage; HALP-gated <code>halhead</code> exceeds Baseline on AMBER, POPE, MME, and HaloQuest.
+                <span class="zoom-hint">Click to zoom</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <div class="tab-panel" id="tab-med">
+            <p>
+              Applying frozen COCO heads <strong>zero-shot (0 medical data)</strong> across <strong>1,006 clinical VQA queries</strong> (VQA-RAD, SLAKE, PathVQA) and 5 VLMs including <strong>MedGemma-1.5-4B</strong> cuts clinical false positives by <strong>40.7%</strong> (up to 83.3% on Qwen2.5-VL and 30.8% on MedGemma-1.5 via 3 Gemma-3 COCO heads). HALP-gated <code>halhead</code> reaches <strong>67.7%</strong> mean accuracy vs. 66.5% Baseline and 51.1% HALP (+16.6 pp at 100% coverage). Crucially, under general&rarr;medical domain shift, HALP&rsquo;s supervised MLP probe suffers severe AUROC collapse (<code>0.784 &rarr; 0.643</code> on Qwen2.5-VL; <code>0.756 &rarr; 0.575</code> on LLaVA-1.5), trailing zero-shot <code>halhead</code> by <strong>26.8&ndash;30.3 pp</strong>.
+            </p>
+            <figure class="figure-card" style="margin-top:0.8rem">
+              <img src="assets/figures/fig_medical_generalization.png" alt="Zero-shot COCO-to-Medical generalization across VQA-RAD, SLAKE, and PathVQA" loading="lazy" />
+              <figcaption class="figure-caption">
+                <strong>Figure 8 &mdash; Quantitative zero-shot COCO-to-Medical generalization (N = 1,006 clinical queries).</strong>
+                Zero-shot COCO heads reduce false-positive hallucinations by 38%&ndash;47% across radiology and pathology modalities without a single medical training image.
+                <span class="zoom-hint">Click to zoom</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <div class="tab-panel" id="tab-meda">
+            <p>
+              We also compared strictly <strong>zero-medical-data <code>halhead</code></strong> against <strong>MEDA</strong> (Wang et al., ICML 2026)—which requires ~1,000 clinical calibration pairs, GPT-4 report decomposition, and Radiopaedia/EyeWiki databases to steer <em>K=32</em> heads—across 4 MEDA models on exact MedHEval (SLAKE, VQA-RAD, IU-Xray) and Harvard-FairVLMed splits:
+            </p>
+            <ul>
+              <li><strong>LLaVA-Next-8B &times; IU-Xray (n = 2,017):</strong> Masking just <strong>2 COCO heads (0.19%, 16&times; sparser than MEDA)</strong> boosts accuracy by <strong>+10.36 pp</strong> (<code>43.38% &rarr; 53.74%</code>), pathology (<code>type_3</code>) accuracy by <strong>+14.34 pp</strong>, and F1 by +2.11 pp while cutting false positives <strong>&minus;28.6%</strong> (<code>755 &rarr; 539</code>), with gains on all three radiology sets.</li>
+              <li><strong>Qwen2.5-VL-7B &times; IU-Xray:</strong> 7 COCO heads lift <em>both</em> true positives (<code>224 &rarr; 234</code>) and true negatives (<code>959 &rarr; 972</code>), cutting FPs by <strong>&minus;76.5%</strong> (<code>17 &rarr; 4</code>); CheXagent-8b (3 heads) gains across splits with zero regressions.</li>
+              <li><strong>LLaVA-Med-1.5 &amp; Live Harvard-FairVLMed (n = 500):</strong> 12 COCO heads in <code>L9&ndash;L14</code> match MEDA&rsquo;s SLAKE F1 (<code>59.06%</code> vs. <code>59.0%</code>) with zero medical data (while MEDA&rsquo;s Radiopaedia+GPT-4 steering still leads on knowledge-heavy IU-Xray/VQA-RAD). Executing MEDA&rsquo;s official code live on Harvard-FairVLMed exposes <strong>0% exact head overlap</strong> (<code>0/12</code> vs. <code>32</code>; <code>L9&ndash;L14</code> vs. <code>L12&ndash;L30</code>) and shows that MEDA&rsquo;s additive steering collapses specificity (<code>50.0% &rarr; 18.6%</code> at &alpha;=5; and <code>33.3% &rarr; 23.8%</code> even at milder &alpha;=3), whereas zero-med <code>halhead</code> improves <em>both</em> accuracy and specificity.</li>
+            </ul>
+            <figure class="figure-card" style="margin-top:0.8rem">
+              <img src="assets/figures/fig_meda_comparison.png" alt="Zero-medical-data halhead vs official MEDA across 4 models and circuit overlap" loading="lazy" />
+              <figcaption class="figure-caption">
+                <strong>Figure 9 &mdash; Zero-medical-data <code>halhead</code> vs. official MEDA.</strong>
+                (a) Accuracy gains across 4 MEDA models using strictly natural-image COCO heads. (b) Circuit disjointness on LLaVA-Med-1.5: <code>halhead</code> targets mid-decoder visual-routing heads (<code>L9&ndash;L14</code>) with <strong>0% exact head overlap</strong> against MEDA&rsquo;s late-decoder clinical steering heads (<code>L12&ndash;L30</code>).
+                <span class="zoom-hint">Click to zoom</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 9 -->
+      <section id="limitations">
+        <div class="section-tag">09 &middot; Transparency &amp; Responsible Research</div>
+        <h2>Honest Limitations &amp; Safety Considerations</h2>
+        <div class="callout amber">
+          <div class="callout-title">Limitations to Keep in Mind</div>
+          <p>
+            (1) Our open-ended CHAIR benchmark evaluates <em>n = 24</em> held-out images per model across five dense VLMs.
+            (2) Unconditional zero-shot visual-head masking can conservatively lower recall on low-hallucination or histopathology models—a trade-off cleanly resolved by <strong>HALP-gated activation</strong>.
+            (3) On heavily domain-fine-tuned medical VLMs answering knowledge-intensive diagnostic questions, external clinical knowledge steering (like MEDA) remains complementary to zero-shot visual-routing control.
+            (4) Exact layer-prefix DFS scales practically to <em>M &le; 12</em> candidate heads and requires white-box access to attention layers.
+          </p>
+        </div>
+        <div class="callout red">
+          <div class="callout-title">Dual-Use &amp; Safety Note</div>
+          <p>
+            While <code>halhead</code> suppresses visual hallucinations at ~1.0&times; cost for safer deployment, our bidirectional <code>+&beta;</code> analysis shows that amplifying the exact same sparse heads can deliberately induce false positives in switch-like models (Gemma-3, Qwen4). We report this strictly to support mechanistic safety auditing and recommend protecting inference-time model hooks in production systems.
+          </p>
+        </div>
+      </section>
+
+      <!-- SECTION 10 -->
+      <section id="quickstart">
+        <div class="section-tag">10 &middot; Open-Source Library &amp; Citation</div>
+        <h2>Try <code>halhead</code> (v0.3.0) in 5 Lines of Python</h2>
+        <p>
+          We packaged the entire discovery, exact 2<sup>M</sup> Shapley search, spatial attention heatmap tracing, CLI, and interactive FastAPI web demo into a standalone Python library supporting dense, cross-attention, hybrid GatedDeltaNet, and medical VLMs:
+        </p>
+
+        <div class="code-block">
+          <button class="copy-btn">Copy</button>
+<pre>from PIL import Image
+from halhead.api import HalHeadSession, get_preset_heads
+
+# Load any supported VLM (e.g., MedGemma-1.5-4B, Qwen3-VL-8B, Gemma-3-4B, Qwen3.8-27B)
+sess = HalHeadSession("google/medgemma-1.5-4b-it", device="cuda:0")
+heads = get_preset_heads("google/gemma-3-4b-it")  # 3 zero-shot COCO heads: L17H0, L9H3, L13H4
+
+img = Image.open("chest_xray.jpg")
+ans_base = sess.mitigate(img, "Is interstitial fibrosis visible?", heads=(), beta=0.0)
+ans_clean = sess.mitigate(img, "Is interstitial fibrosis visible?", heads=heads, beta=6.0)
+
+# Or launch the interactive GPU web demo with live spatial heatmaps:
+# $ halhead serve --port 7860</pre>
+        </div>
+
+        <h3>Citation</h3>
+        <div class="code-block">
+          <button class="copy-btn">Copy</button>
+<pre>@article{halhead2026,
+  title     = {Hallucination-HeadFinder: Discovering and Combinatorially Separating
+               Hallucination-Routing Attention Heads in Dense and Hybrid VLMs},
+  author    = {Anonymous Authors},
+  year      = {2026},
+  note      = {Standalone library halhead v0.3.0 and project page:
+               https://mak-ta-reque.github.io/halhead-page/}
+}</pre>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Lightbox Modal -->
+  <div id="lightbox" role="dialog" aria-modal="true" aria-label="Zoomed figure viewer">
+    <img id="lightbox-img" src="" alt="Zoomed figure" />
+    <div id="lightbox-cap"></div>
+  </div>
+
+  <footer>
+    <p>
+      <strong>Hallucination-HeadFinder (<code>halhead</code>)</strong> &middot;
+      <a href="assets/paper/halhead_paper.pdf" target="_blank">Full Paper PDF</a> &middot;
+      <a href="https://github.com/Mak-Ta-Reque/halhead-page" target="_blank">GitHub Repository</a>
+    </p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
