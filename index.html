@@ -554,17 +554,18 @@
               </figcaption>
             </figure>
             <p style="margin-top:1rem">
-              <strong>Does Medical Calibration or Lower &beta; Fix the Clinical Recall Drop? (Strict 50/50 Image-Disjoint Split: <em>N<sub>cal</sub>=503 / N<sub>test</sub>=503</em>, 0 Shared Images):</strong>
-              Sweeping <code>&beta; &isin; {0, 1.5, 3, 4.5, 6, 9, 15}</code> and discovering medical-specific heads strictly inside <code>cal</code> reveals a crisp diagnostic rule:
-              (1) On over-affirmative <strong>MedGemma-1.5-4B</strong> (Base Sens 87.4%, Spec 54.7%), <strong>mild masking at &beta;=1.5</strong> on the 3 frozen COCO heads improves held-out clinical accuracy to <strong>71.97% (+1.19 pp)</strong>, boosts specificity <strong>+12.9 pp</strong> (54.7% &rarr; 67.6%), and cuts new FNs nearly in half (<code>47 &rarr; 27</code>, matching HALP-Gated COCO at 71.97% vs. 69.58% for HALP-Gated No-Bias).
-              (2) On already-conservative <strong>Qwen2.5-VL-7B</strong> (Sens 47.8%, Spec 89.1%) and <strong>Qwen3-VL-8B</strong> (Sens 66.8%, Spec 82.0%), validation calibration cleanly chooses <strong>&beta;* = 0.0 (do not suppress)</strong> because those models are already under-affirmative (optimal global logit shift is <em>negative</em>, pushing toward &ldquo;Yes&rdquo;); when gated, HALP-Gated COCO still beats HALP-Gated No-Bias on all 3/3 models (+0.60 to +2.39 pp, fewer new FNs).
-              (3) Direct single-pass medical Visual-DLA discovers disjoint, low-leverage heads (0% overlap with COCO; 3&ndash;7 new FNs, accuracy within &plusmn;0.6 pp of baseline across all &beta;), showing that COCO contrastive strips locate the primary high-leverage visual-routing heads.
+              <strong>Does Medical Calibration or Fine-Grained Mild &beta; &isin; [0.0, 1.5] Fix the Clinical Recall Drop? (Strict 50/50 Image-Disjoint Split: <em>N<sub>cal</sub>=503 / N<sub>test</sub>=503</em>, 0 Shared Images):</strong>
+              Sweeping both a <strong>15-point fine grid <code>&beta; &isin; {0.0, 0.1, 0.2, &hellip;, 1.5}</code></strong> and full grid <code>[0, 15]</code> alongside medical-specific discovery strictly inside <code>cal</code> reveals a crisp operating law:
+              (1) On over-affirmative <strong>MedGemma-1.5-4B</strong> (Base Sens 87.4%, Spec 54.7%), <strong>all 15/15 fine nonzero values &beta; &isin; [0.1, 1.5] beat baseline accuracy and balanced accuracy with 0 new FPs</strong>: validation strictly on <code>cal</code> selects <strong>&beta;* = 0.9</strong> (generalizing to <code>71.57%</code> Acc, +0.80 pp, Spec +8.6 pp, cutting new FNs 47 &rarr; 18), while <code>&beta;=0.5</code> hits highest F1 (<code>74.8%</code>, only 8 new FNs) and <code>&beta;=1.4</code> peaks at <strong>72.37% (+1.59 pp, Spec +12.5 pp)</strong>.
+              (2) On <strong>Qwen3-VL-8B</strong>, fine calibration selects <strong>&beta;* = 0.2</strong> (preserving <code>74.55%</code> baseline with just 1 new FN vs. 40 at &beta;=15), and <code>&beta;=0.6</code> edges above baseline on test (<code>75.15%</code>, +0.60 pp, Spec +2.8 pp, 4 new FNs) before sensitivity drops for &beta; &ge; 0.8.
+              (3) On already-conservative <strong>Qwen2.5-VL-7B</strong> (Sens 47.8%, Spec 89.1%), calibration cleanly selects <strong>&beta;* = 0.0</strong> (do not suppress, since optimal global logit shift is negative &minus;1.85); whenever HALP gating is used, HALP-Gated COCO beats HALP-Gated No-Bias on all 3/3 models (+0.60 to +2.39 pp, far fewer new FNs).
+              (4) Direct single-pass medical Visual-DLA finds disjoint, low-leverage heads (0% overlap with COCO; 3&ndash;7 new FNs, within &plusmn;0.6 pp of baseline across all &beta;).
             </p>
             <figure class="figure-card" style="margin-top:0.8rem">
-              <img src="assets/figures/fig_medical_beta_ablation.png" alt="Strictly image-grouped clinical beta ablation and medical calibration across MedGemma-1.5, Qwen2.5-VL, and Qwen3-VL" loading="lazy" />
+              <img src="assets/figures/fig_medical_beta_ablation.png" alt="Strictly image-grouped clinical fine beta ablation (0.0 to 1.5) and full sweep (0 to 15)" loading="lazy" />
               <figcaption class="figure-caption">
-                <strong>Figure 8b &mdash; Strictly image-grouped clinical &beta;-ablation &amp; medical calibration (N<sub>test</sub> = 503, 0 shared images with calibration fold).</strong>
-                Mild &beta;=1.5 improves over-affirmative MedGemma-1.5 (+1.2 pp Acc, +12.9 pp Spec), whereas already-conservative Qwen2.5/3-VL require &beta;*=0.0 (no negative suppression).
+                <strong>Figure 8b &mdash; Strictly image-grouped clinical &beta;-ablation: 15-point fine zoom [0.0&ndash;1.5] (top) and full sweep [0&ndash;15] (bottom) on N<sub>test</sub> = 503 (0 shared images with cal).</strong>
+                On MedGemma-1.5-4B, all 15/15 fine &beta;&gt;0 beat baseline (cal &beta;*=0.9: 71.6%, 18 FNs; peak &beta;=1.4: 72.4%); on Qwen3-VL-8B, cal &beta;*=0.2 holds baseline (1 FN) and &beta;=0.6 hits 75.2%; on conservative Qwen2.5-VL-7B, cal cleanly picks &beta;*=0.0.
                 <span class="zoom-hint">Click to zoom</span>
               </figcaption>
             </figure>
