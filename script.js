@@ -45,7 +45,7 @@ const lightbox = document.getElementById("lightbox");
 const lbImg = document.getElementById("lightbox-img");
 const lbCap = document.getElementById("lightbox-cap");
 
-document.querySelectorAll(".figure-card img").forEach((img) => {
+document.querySelectorAll(".figure-card img, .example-card img").forEach((img) => {
   img.addEventListener("click", () => {
     lbImg.src = img.src;
     const cap = img.closest(".figure-card")?.querySelector(".figure-caption");

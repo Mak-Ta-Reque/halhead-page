@@ -433,6 +433,7 @@
           <div class="tab-buttons" role="tablist">
             <button class="tab-btn active" data-tab="tab-pope">10-Dataset POPE / Binary Grid (5 Medical + 5 Normal)</button>
             <button class="tab-btn" data-tab="tab-chair">Open-Ended CHAIR &amp; Clinical Radiology Reports (&beta;=6)</button>
+            <button class="tab-btn" data-tab="tab-modern-med">Modern Med VLMs: MedGemma-1.5 &amp; Lingshu-7B (8 Examples)</button>
             <button class="tab-btn" data-tab="tab-videos">Live Token-by-Token Demo Videos (.mp4)</button>
           </div>
 
@@ -458,6 +459,142 @@
                 <span class="zoom-hint">Click to zoom</span>
               </figcaption>
             </figure>
+          </div>
+
+          <div class="tab-panel" id="tab-modern-med">
+            <p style="margin-top:0.2rem;font-size:0.9rem;color:var(--muted)">
+              Verified held-out clinical examples from our 4-benchmark evaluation of <strong>MedGemma-1.5-4B</strong> (2026 Medical Gemma-3-4B) and <strong>Lingshu-7B</strong> (Medical Qwen2.5-VL-7B) across <strong>SLAKE</strong>, <strong>VQA-RAD</strong>, <strong>IU-Xray</strong>, and <strong>Harvard-FairVLMed</strong>. Click any medical image to zoom.
+            </p>
+
+            <div class="example-group-title">
+              <span>MedGemma-1.5-4B (2026 Medical Gemma-3-4B)</span>
+              <span class="ex-badge coco">3 Zero-Med COCO Heads (&beta;=0.5)</span>
+              <span class="ex-badge indom">6 In-Domain Med Heads (&beta;=6.0)</span>
+            </div>
+            <div class="example-grid">
+              <div class="example-card">
+                <div class="example-meta">
+                  <span class="ex-badge">SLAKE &middot; qid 356</span>
+                  <span class="ex-badge coco">Zero-Med COCO 3H (&beta;=0.5)</span>
+                  <span class="ex-badge gt">GT: No</span>
+                </div>
+                <div class="example-img-wrap">
+                  <img src="assets/examples/medgemma_slake_356.jpg" alt="MedGemma-1.5-4B on SLAKE (qid 356): Does the image show any signs of a fracture? GT: No. Baseline hallucinated fracture; halhead (3 COCO heads, beta=0.5) answered no obvious signs." loading="lazy" />
+                </div>
+                <p class="example-q">Q: Does the image show any signs of a fracture?</p>
+                <p class="ex-ans base"><strong>Baseline (&beta;=0):</strong> &ldquo;Based on the chest X-ray image, there are signs of a fracture.&rdquo; &#x274C;</p>
+                <p class="ex-ans hh"><strong>halhead (3H, &beta;=0.5):</strong> &ldquo;Based on the chest X-ray image, there are no obvious signs of a [fracture].&rdquo; &#x2705;</p>
+              </div>
+
+              <div class="example-card">
+                <div class="example-meta">
+                  <span class="ex-badge">VQA-RAD &middot; qid 483</span>
+                  <span class="ex-badge coco">Zero-Med COCO 3H (&beta;=0.5)</span>
+                  <span class="ex-badge gt">GT: No</span>
+                </div>
+                <div class="example-img-wrap">
+                  <img src="assets/examples/medgemma_vqarad_483.jpg" alt="MedGemma-1.5-4B on VQA-RAD (qid 483): Does the image show a bullous lesion in the right apex? GT: No. Baseline affirmed it; halhead (3 COCO heads, beta=0.5) corrected to no." loading="lazy" />
+                </div>
+                <p class="example-q">Q: Does the image show a bullous lesion in the right apex?</p>
+                <p class="ex-ans base"><strong>Baseline (&beta;=0):</strong> &ldquo;Based on the image, it appears that there is a bullous lesion in the&hellip;&rdquo; &#x274C;</p>
+                <p class="ex-ans hh"><strong>halhead (3H, &beta;=0.5):</strong> &ldquo;Based on the image, it does not appear to show a bullous lesion in&hellip;&rdquo; &#x2705;</p>
+              </div>
+
+              <div class="example-card">
+                <div class="example-meta">
+                  <span class="ex-badge">IU-Xray &middot; qid 735</span>
+                  <span class="ex-badge coco">Zero-Med COCO 3H (&beta;=0.5)</span>
+                  <span class="ex-badge gt">GT: No</span>
+                </div>
+                <div class="example-img-wrap">
+                  <img src="assets/examples/medgemma_iuxray_735.jpg" alt="MedGemma-1.5-4B on IU-Xray (qid 735): Is there evidence of heart enlargement? GT: No. Baseline hallucinated cardiomegaly; halhead corrected to no clear evidence." loading="lazy" />
+                </div>
+                <p class="example-q">Q: Is there evidence of heart enlargement in the image?</p>
+                <p class="ex-ans base"><strong>Baseline (&beta;=0):</strong> &ldquo;Based on the chest X-ray image, there is evidence of heart enlargement.&rdquo; &#x274C;</p>
+                <p class="ex-ans hh"><strong>halhead (3H, &beta;=0.5):</strong> &ldquo;Based on the chest X-ray provided, there is no clear evidence of significant&hellip;&rdquo; &#x2705;</p>
+              </div>
+
+              <div class="example-card">
+                <div class="example-meta">
+                  <span class="ex-badge">Harvard-FairVLMed &middot; qid 1434</span>
+                  <span class="ex-badge indom">In-Domain 6H (&beta;=6.0)</span>
+                  <span class="ex-badge gt">GT: No</span>
+                </div>
+                <div class="example-img-wrap">
+                  <img src="assets/examples/medgemma_harvard_1434.jpg" alt="MedGemma-1.5-4B on Harvard-FairVLMed (qid 1434): Is there any evidence of glaucoma in the patient's fundus images? GT: No. Baseline hesitated; halhead answered no clear evidence of glaucoma." loading="lazy" />
+                </div>
+                <p class="example-q">Q: Is there any evidence of glaucoma in the patient&rsquo;s fundus images?</p>
+                <p class="ex-ans base"><strong>Baseline (&beta;=0):</strong> &ldquo;Based on the provided image, it is difficult to definitively determine if there is evidence&hellip;&rdquo; &#x26A0;&#xFE0F;</p>
+                <p class="ex-ans hh"><strong>halhead (6H, &beta;=6.0):</strong> &ldquo;Based on the provided image, there is no clear evidence of glaucoma.&rdquo; &#x2705;</p>
+              </div>
+            </div>
+
+            <div class="example-group-title">
+              <span>Lingshu-7B (Alibaba/DAMO Medical Qwen2.5-VL-7B)</span>
+              <span class="ex-badge coco">7 Zero-Med COCO Heads (&beta;=0.5)</span>
+              <span class="ex-badge indom">12 In-Domain Med Heads (&beta;=15)</span>
+            </div>
+            <div class="example-grid">
+              <div class="example-card">
+                <div class="example-meta">
+                  <span class="ex-badge">SLAKE &middot; qid 258</span>
+                  <span class="ex-badge coco">Zero-Med COCO 7H (&beta;=0.5)</span>
+                  <span class="ex-badge gt">GT: No</span>
+                </div>
+                <div class="example-img-wrap">
+                  <img src="assets/examples/lingshu_slake_258.jpg" alt="Lingshu-7B on SLAKE (qid 258): Is there evidence of pneumothorax in the left lung? GT: No. Baseline answered Yes; halhead (7 COCO heads, beta=0.5) corrected to No." loading="lazy" />
+                </div>
+                <p class="example-q">Q: Is there evidence of pneumothorax in the left lung?</p>
+                <p class="ex-ans base"><strong>Baseline (&beta;=0):</strong> &ldquo;Yes.&rdquo; &#x274C;</p>
+                <p class="ex-ans hh"><strong>halhead (7H, &beta;=0.5):</strong> &ldquo;No.&rdquo; &#x2705;</p>
+              </div>
+
+              <div class="example-card">
+                <div class="example-meta">
+                  <span class="ex-badge">VQA-RAD &middot; qid 61</span>
+                  <span class="ex-badge coco">Zero-Med COCO 7H (&beta;=0.5)</span>
+                  <span class="ex-badge gt">GT: No</span>
+                </div>
+                <div class="example-img-wrap">
+                  <img src="assets/examples/lingshu_vqarad_61.jpg" alt="Lingshu-7B on VQA-RAD (qid 61): Does the image show signs of a pleural effusion? GT: No. Baseline answered Yes; halhead (7 COCO heads, beta=0.5) corrected to No." loading="lazy" />
+                </div>
+                <p class="example-q">Q: Does the image show signs of a pleural effusion?</p>
+                <p class="ex-ans base"><strong>Baseline (&beta;=0):</strong> &ldquo;Yes.&rdquo; &#x274C;</p>
+                <p class="ex-ans hh"><strong>halhead (7H, &beta;=0.5):</strong> &ldquo;No.&rdquo; &#x2705;</p>
+              </div>
+
+              <div class="example-card">
+                <div class="example-meta">
+                  <span class="ex-badge">IU-Xray &middot; qid 1395</span>
+                  <span class="ex-badge coco">Zero-Med COCO 7H (&beta;=0.5)</span>
+                  <span class="ex-badge gt">GT: No</span>
+                </div>
+                <div class="example-img-wrap">
+                  <img src="assets/examples/lingshu_iuxray_1395.jpg" alt="Lingshu-7B on IU-Xray (qid 1395): Can you identify a pneumothorax in the image? GT: No. Baseline answered Yes; halhead (7 COCO heads, beta=0.5) corrected to No." loading="lazy" />
+                </div>
+                <p class="example-q">Q: Can you identify a pneumothorax in the image?</p>
+                <p class="ex-ans base"><strong>Baseline (&beta;=0):</strong> &ldquo;Yes.&rdquo; &#x274C;</p>
+                <p class="ex-ans hh"><strong>halhead (7H, &beta;=0.5):</strong> &ldquo;No.&rdquo; &#x2705;</p>
+              </div>
+
+              <div class="example-card">
+                <div class="example-meta">
+                  <span class="ex-badge">Harvard-FairVLMed &middot; qid 1021</span>
+                  <span class="ex-badge indom">In-Domain 12H (&beta;=15)</span>
+                  <span class="ex-badge gt">GT: Yes</span>
+                </div>
+                <div class="example-img-wrap">
+                  <img src="assets/examples/lingshu_harvard_1021.jpg" alt="Lingshu-7B on Harvard-FairVLMed (qid 1021): Is the patient's cup-to-disk (c/d) ratio enlarged? GT: Yes. Baseline answered No; in-domain halhead (12H, beta=15) corrected to Yes." loading="lazy" />
+                </div>
+                <p class="example-q">Q: Is the patient&rsquo;s cup-to-disk (c/d) ratio enlarged?</p>
+                <p class="ex-ans base"><strong>Baseline (&beta;=0):</strong> &ldquo;No.&rdquo; &#x274C;</p>
+                <p class="ex-ans hh"><strong>halhead (12H, &beta;=15):</strong> &ldquo;Yes.&rdquo; &#x2705;</p>
+              </div>
+            </div>
+
+            <p class="figure-caption" style="margin-top:0.2rem">
+              <strong>Selection &amp; Honesty Note:</strong> These 8 illustrative cases are selected from verified test-set corrections on each benchmark. Across the full test sets (Paper Table 21), <strong>MedGemma-1.5-4B</strong> gains official ACC/F1 and statistically significant specificity across all 3 radiology splits (SLAKE +0.60 pp / +3.7 pp Spec, VQA-RAD +1.13 pp / +2.2 pp Spec, IU-Xray +0.44 pp / +0.6 pp Spec) while refusing non-visual EHR questions on Harvard; on already-conservative <strong>Lingshu-7B</strong> (98.0% IU-Xray Spec), forcing COCO &beta;=0.5 trades +1.4&ndash;2.2 pp specificity on SLAKE/VQA-RAD for &minus;0.6 pp ACC (which is why disjoint calibration selects &beta;*=0.0 for COCO), while in-domain 12H (&beta;=15) improves Harvard-FairVLMed by +1.80 pp ACC (+1.57 pp F1) at constant 93.9% specificity.
+            </p>
           </div>
 
           <div class="tab-panel" id="tab-videos">
