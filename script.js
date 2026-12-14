@@ -1,33 +1,121 @@
 // Reading progress bar
-window.addEventListener("scroll", () => {
+function updateProgressBar() {
   const doc = document.documentElement;
   const scrollTop = doc.scrollTop || document.body.scrollTop;
   const height = doc.scrollHeight - doc.clientHeight;
   const pct = height > 0 ? (scrollTop / height) * 100 : 0;
   const bar = document.getElementById("progress-bar");
   if (bar) bar.style.width = `${pct}%`;
-});
+}
+window.addEventListener("scroll", updateProgressBar);
 
-// Active TOC link scroll-spy
-const sections = document.querySelectorAll(".article section[id]");
-const tocLinks = document.querySelectorAll(".toc a");
+// Multi-Paper Switcher
+const paperViews = document.querySelectorAll(".paper-view");
+const paperButtons = document.querySelectorAll("[data-paper-target]");
+let activeObserver = null;
 
-const observer = new IntersectionObserver(
-  (entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        const id = entry.target.getAttribute("id");
-        tocLinks.forEach((a) => {
-          a.classList.toggle("active", a.getAttribute("href") === `#${id}`);
-        });
+function setupScrollSpy(activeView) {
+  if (activeObserver) activeObserver.disconnect();
+  if (!activeView) return;
+  const sections = activeView.querySelectorAll(".article section[id]");
+  const tocLinks = activeView.querySelectorAll(".toc a");
+
+  activeObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          const id = entry.target.getAttribute("id");
+          tocLinks.forEach((a) => {
+            a.classList.toggle("active", a.getAttribute("href") === `#${id}`);
+          });
+        }
+      });
+    },
+    { rootMargin: "-18% 0px -70% 0px", threshold: 0 }
+  );
+  sections.forEach((sec) => activeObserver.observe(sec));
+}
+
+function activatePaper(paperId, options = {}) {
+  const { scrollToBanner = false, updateHash = true } = options;
+  const targetView = document.getElementById(paperId);
+  if (!targetView) return;
+
+  paperViews.forEach((v) => v.classList.toggle("active", v.id === paperId));
+  paperButtons.forEach((el) => {
+    const isMatch = el.getAttribute("data-paper-target") === paperId;
+    el.classList.toggle("active", isMatch);
+    if (el.getAttribute("role") === "tab") {
+      el.setAttribute("aria-selected", isMatch ? "true" : "false");
+    }
+  });
+
+  setupScrollSpy(targetView);
+  updateProgressBar();
+
+  if (updateHash && window.location.hash !== `#${paperId}`) {
+    history.replaceState(null, "", `#${paperId}`);
+  }
+
+  if (scrollToBanner) {
+    const banner = targetView.querySelector(".paper-banner") || targetView;
+    const topOffset = banner.getBoundingClientRect().top + window.scrollY - 66;
+    window.scrollTo({ top: Math.max(0, topOffset), behavior: "smooth" });
+  }
+}
+
+paperButtons.forEach((el) => {
+  el.addEventListener("click", (e) => {
+    // Allow clicking inner PDF links without hijacking the click
+    if (e.target.closest("a.mini-pdf")) return;
+    const targetPaper = el.getAttribute("data-paper-target");
+    if (targetPaper) {
+      activatePaper(targetPaper, { scrollToBanner: true, updateHash: true });
+    }
+  });
+  if (el.classList.contains("paper-selector-card")) {
+    el.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        const targetPaper = el.getAttribute("data-paper-target");
+        if (targetPaper) {
+          activatePaper(targetPaper, { scrollToBanner: true, updateHash: true });
+        }
       }
     });
-  },
-  { rootMargin: "-18% 0px -70% 0px", threshold: 0 }
-);
-sections.forEach((sec) => observer.observe(sec));
+  }
+});
 
-// Interactive Tabs (supports multiple independent tab groups)
+// Route URL hash on load or hashchange (supports #paper-1/#paper-2/#paper-3 or any section ID)
+function routeFromHash(initial = false) {
+  const raw = (window.location.hash || "").replace(/^#/, "");
+  if (!raw) {
+    activatePaper("paper-1", { scrollToBanner: false, updateHash: false });
+    return;
+  }
+  if (document.getElementById(raw)?.classList.contains("paper-view")) {
+    activatePaper(raw, { scrollToBanner: !initial, updateHash: false });
+    return;
+  }
+  // Legacy #twa alias -> Paper 3
+  if (raw === "twa") {
+    activatePaper("paper-3", { scrollToBanner: true, updateHash: false });
+    return;
+  }
+  const el = document.getElementById(raw);
+  const owningPaper = el?.closest(".paper-view");
+  if (owningPaper) {
+    activatePaper(owningPaper.id, { scrollToBanner: false, updateHash: false });
+    requestAnimationFrame(() => el.scrollIntoView({ behavior: initial ? "auto" : "smooth" }));
+    return;
+  }
+  activatePaper("paper-1", { scrollToBanner: false, updateHash: false });
+}
+
+window.addEventListener("hashchange", () => routeFromHash(false));
+routeFromHash(true);
+
+// Interactive Tabs (supports multiple independent tab groups across all papers)
 document.querySelectorAll(".tabs-wrapper").forEach((wrapper) => {
   const buttons = wrapper.querySelectorAll(".tab-btn");
   const panels = wrapper.querySelectorAll(".tab-panel");
