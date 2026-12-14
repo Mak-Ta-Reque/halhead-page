@@ -938,9 +938,9 @@ tbody tr.group-sep td {
 
 .paper-cards-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1rem;
-  max-width: 1080px;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.15rem;
+  max-width: 920px;
   margin: 1.8rem auto 0;
   text-align: left;
 }

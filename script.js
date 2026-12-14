@@ -97,9 +97,9 @@ function routeFromHash(initial = false) {
     activatePaper(raw, { scrollToBanner: !initial, updateHash: false });
     return;
   }
-  // Legacy #twa alias -> Paper 3
-  if (raw === "twa") {
-    activatePaper("paper-3", { scrollToBanner: true, updateHash: false });
+  // Legacy #twa or #paper-3 aliases -> Paper 2 (AEG-TwA)
+  if (raw === "twa" || raw === "paper-3") {
+    activatePaper("paper-2", { scrollToBanner: true, updateHash: false });
     return;
   }
   const el = document.getElementById(raw);

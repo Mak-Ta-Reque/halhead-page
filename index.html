@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VLM Hallucination Research Program — 3 Papers: halhead, AEG &amp; AEG-TwA</title>
-  <meta name="description" content="Three-paper research program on Vision-Language Model hallucination: Paper 1 (Hallucination-HeadFinder), Paper 2 (Attention-Evidence Gate for Selective Mitigation), and Paper 3 (Thinking with Attention)." />
+  <title>Hallucination-HeadFinder &amp; Thinking with Attention — 2-Paper Research Hub</title>
+  <meta name="description" content="Two-paper research hub from the hallucination-headfinder project: Paper 1 (Hallucination-HeadFinder) and Paper 2 (Thinking with Attention, AEG-TwA)." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Source+Serif+4:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet" />
@@ -17,47 +17,43 @@
   <header class="topbar">
     <div class="topbar-inner">
       <a class="brand" href="#paper-1" data-paper-target="paper-1">
-        <span class="brand-badge">VLM-Hal</span>
-        <span>3-Paper Research Hub</span>
+        <span class="brand-badge">halhead</span>
+        <span>2-Paper Research Hub</span>
       </a>
       <div class="top-paper-tabs" role="tablist" aria-label="Select Paper">
         <button class="top-paper-btn active" role="tab" aria-selected="true" data-paper-target="paper-1">
-          <span class="p-num">P1</span> Hallucination-HeadFinder
+          <span class="p-num">Paper 1</span> Hallucination-HeadFinder (<code>halhead</code>)
         </button>
         <button class="top-paper-btn" role="tab" aria-selected="false" data-paper-target="paper-2">
-          <span class="p-num">P2</span> Attention-Evidence Gate (AEG)
-        </button>
-        <button class="top-paper-btn" role="tab" aria-selected="false" data-paper-target="paper-3">
-          <span class="p-num">P3</span> Thinking with Attention (AEG-TwA)
+          <span class="p-num">Paper 2</span> Thinking with Attention (<code>AEG-TwA</code>)
         </button>
       </div>
       <nav class="top-links">
-        <a class="btn-pill" href="assets/paper/halhead_paper.pdf" target="_blank">P1 PDF</a>
-        <a class="btn-pill" href="assets/paper/aeg_paper_main.pdf" target="_blank">P2 PDF</a>
-        <a class="btn-pill" href="assets/paper/twa_paper.pdf" target="_blank">P3 PDF</a>
+        <a class="btn-pill" href="assets/paper/halhead_paper.pdf" target="_blank">P1 PDF (33 pp.)</a>
+        <a class="btn-pill" href="assets/paper/twa_paper.pdf" target="_blank">P2 PDF (13 pp.)</a>
       </nav>
     </div>
   </header>
 
-  <!-- Unified 3-Paper Hub Hero -->
+  <!-- Unified 2-Paper Hub Hero -->
   <section class="hero">
-    <div class="hero-inner" style="max-width:1080px">
-      <div class="eyebrow">3-Paper Research Program &middot; Mechanistic Circuits &rarr; Online Selective Gating &rarr; Active Visual Verification</div>
-      <h1>Understanding, Detecting, and Breaking Object Hallucinations in Vision&ndash;Language Models</h1>
+    <div class="hero-inner" style="max-width:1000px">
+      <div class="eyebrow">2-Paper Research Program &middot; Mechanistic Circuits &rarr; Active Visual Verification</div>
+      <h1>From Hallucination Circuits to Active Visual Verification in Vision&ndash;Language Models</h1>
       <p class="hero-subtitle">
-        This project spans <strong>three complementary, self-contained papers</strong> addressing <strong>Why</strong> VLMs hallucinate (Paper 1), <strong>When</strong> training-free mitigators should intervene (Paper 2), and <strong>How</strong> to break the single-pass resolution &amp; sycophancy ceiling (Paper 3). Select any paper below to explore its full figures, benchmarks, and PDF.
+        This project comprises <strong>two self-contained, complementary papers</strong>: <strong>Paper 1 (<code>halhead</code>)</strong> uncovers and combinatorially separates the tiny active visual-routing circuits behind VLM hallucinations across 17 dense, hybrid, and clinical models; <strong>Paper 2 (<code>AEG-TwA</code>)</strong> breaks the single-pass resolution and visual-sycophancy ceiling via attention-gated Gaze-Shift cropping, Claim-Blind Zoom Inventory, and <code>GuardRW</code>.
       </p>
 
-      <!-- 3 Interactive Paper Selector Cards -->
+      <!-- 2 Interactive Paper Selector Cards -->
       <div class="paper-cards-grid" role="tablist" aria-label="Research Papers">
         <div class="paper-selector-card theme-navy active" role="tab" aria-selected="true" tabindex="0" data-paper-target="paper-1">
           <div class="paper-card-top">
-            <span class="paper-pill p1">Paper 1 &middot; Mechanistic</span>
+            <span class="paper-pill p1">Paper 1 &middot; Mechanistic Circuits</span>
             <span class="paper-question-tag">Why?</span>
           </div>
           <h3>Hallucination-HeadFinder (<code>halhead</code>)</h3>
           <p>
-            Discovers and combinatorially separates tiny visual-routing hallucination circuits (<code>&lt;3%</code> of heads) across 17 dense, hybrid GatedDeltaNet (27B&ndash;35B), and clinical VLMs.
+            Discovers and combinatorially separates tiny visual-routing hallucination circuits (<code>&lt;3%</code> of heads) via exact <code>2<sup>M</sup></code> Shapley search across 17 dense, hybrid GatedDeltaNet (27B&ndash;35B), and medical VLMs.
           </p>
           <div class="paper-card-metric">
             <strong>+61.7 pp</strong> selectivity at 1.00&times; &middot; <strong>100%</strong> FullAttn hybrid &middot; <strong>12-bench</strong> live MEDA audit
@@ -68,38 +64,20 @@
           </div>
         </div>
 
-        <div class="paper-selector-card theme-teal" role="tab" aria-selected="false" tabindex="0" data-paper-target="paper-2">
+        <div class="paper-selector-card" role="tab" aria-selected="false" tabindex="0" data-paper-target="paper-2">
           <div class="paper-card-top">
-            <span class="paper-pill p2">Paper 2 &middot; Selective Gating</span>
-            <span class="paper-question-tag">When?</span>
-          </div>
-          <h3>Attention-Evidence Gate (<code>AEG</code>)</h3>
-          <p>
-            Proves training-free mitigation is two-sided (up to 32&times; more new hallucinations than removed) and introduces an online pre-softmax attention gate + KV-cache rollback for any mitigator.
-          </p>
-          <div class="paper-card-metric">
-            <strong>&gt;90%</strong> fewer new hallucinations &middot; <strong>94.6%</strong> probe AUROC &middot; <strong>&minus;37%</strong> runtime (5 LVLMs &times; 6 methods)
-          </div>
-          <div class="paper-card-footer">
-            <span class="explore-cta">Explore Paper 2 &rarr;</span>
-            <a class="mini-pdf" href="assets/paper/aeg_paper_main.pdf" target="_blank">PDF (11 / 53 pp.)</a>
-          </div>
-        </div>
-
-        <div class="paper-selector-card" role="tab" aria-selected="false" tabindex="0" data-paper-target="paper-3">
-          <div class="paper-card-top">
-            <span class="paper-pill p3">Paper 3 &middot; Active Zoom</span>
+            <span class="paper-pill p3">Paper 2 &middot; Active Visual Verification</span>
             <span class="paper-question-tag">How?</span>
           </div>
           <h3>Thinking with Attention (<code>AEG-TwA</code>)</h3>
           <p>
-            Breaks the single-pass ceiling of all 2024&ndash;2026 SOTAs and training-based unlearning via calibration-free Gaze-Shift cropping, Claim-Blind Zoom Inventory, and <code>GuardRW</code>.
+            Breaks the single-pass ceiling of all 2024&ndash;2026 SOTAs and training-based unlearning via attention-gated Gaze-Shift cropping, Claim-Blind Zoom Inventory, and No-New-Object Guarded Surgical Revision (<code>GuardRW</code>).
           </p>
           <div class="paper-card-metric">
             <strong>&minus;72.4%</strong> CHAIR-500 (1.17&times;) &middot; <strong>4/4</strong> VLM families vs. 2026 SOTAs &middot; <strong>NewH = 0</strong>
           </div>
           <div class="paper-card-footer">
-            <span class="explore-cta">Explore Paper 3 &rarr;</span>
+            <span class="explore-cta">Explore Paper 2 &rarr;</span>
             <a class="mini-pdf" href="assets/paper/twa_paper.pdf" target="_blank">PDF (13 pp.)</a>
           </div>
         </div>
@@ -884,258 +862,21 @@ ans_clean = sess.mitigate(img, "Is interstitial fibrosis visible?", heads=heads,
   </div><!-- /#paper-1 -->
 
   <!-- ===================================================================== -->
-  <!-- PAPER 2: ATTENTION-EVIDENCE GATE (AEG)                                -->
+  <!-- PAPER 2: THINKING WITH ATTENTION (AEG-TwA)                            -->
   <!-- ===================================================================== -->
   <div class="paper-view" id="paper-2" role="tabpanel">
     <div class="paper-banner">
       <div class="paper-banner-inner">
         <div class="paper-banner-head">
           <div class="paper-banner-title-wrap">
-            <span class="paper-pill p2">Paper 2 &middot; 5 LVLMs &times; 6 Mitigators &times; 4 Benchmarks &middot; Selective Decoding</span>
-            <h2>An Attention-Evidence Gate Makes Training-Free Hallucination Mitigation Selective</h2>
-            <p class="paper-lead">
-              Training-free hallucination mitigators act on every output&mdash;introducing nearly as many <em>new</em> hallucinations as they remove (up to <strong>32.4&times; more</strong> on POPE). We introduce <strong>gated mitigation</strong>: an online pre-softmax attention probe with KV-cache rollback that makes any mitigator selective, eliminating <strong>&gt;90%</strong> of side effects while cutting runtime by <strong>37%</strong>.
-            </p>
-          </div>
-          <div class="paper-banner-actions">
-            <a class="btn btn-primary" href="assets/paper/aeg_paper_main.pdf" target="_blank">&#128196; Main Paper PDF (11 pp.)</a>
-            <a class="btn btn-secondary" href="assets/paper/aeg_paper_full.pdf" target="_blank">&#128218; Full w/ Appendix (53 pp.)</a>
-          </div>
-        </div>
-
-        <div class="kpi-grid">
-          <div class="kpi-card">
-            <div class="kpi-val accent-teal">&gt;90%</div>
-            <div class="kpi-label">Reduction in newly introduced hallucinations across <strong>5 LVLMs &times; 6 mitigators</strong> (87&ndash;96% fewer corrupted clean captions)</div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-val accent-blue">94.6%</div>
-            <div class="kpi-label">Mean online detection <strong>AUROC</strong> across 5 LVLMs (<strong>+2.5%</strong> AUROC, <strong>+8.0%</strong> AUPRC, <strong>+2.2%</strong> F1 over SOTA; <code>89.8%</code> w/ 250 imgs)</div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-val accent-green">&minus;37%</div>
-            <div class="kpi-label">Mitigation runtime saved: <strong>1.17&ndash;1.40&times;</strong> greedy speed vs. <code>1.89&ndash;2.73&times;</code> always-on across PAI, VCD, CAI, EAZY &amp; VisHead</div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-val">30 / 30</div>
-            <div class="kpi-label">Mitigator&ndash;LVLM pairs on CHAIR achieve <strong>significantly lower Harm</strong> while keeping CHAIR<sub>i</sub> &le; greedy decoding</div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="page-layout">
-      <aside class="toc" aria-label="Paper 2 Table of Contents">
-        <div class="toc-title">Paper 2 &middot; AEG</div>
-        <ul>
-          <li><a href="#aeg-problem">1. Two-Sided Mitigation</a></li>
-          <li><a href="#aeg-method">2. Attention-Evidence Gate &amp; Rollback</a></li>
-          <li><a href="#aeg-detection">3. Online Detection Results</a></li>
-          <li><a href="#aeg-mitigation">4. 5 LVLMs &times; 6 Mitigators</a></li>
-          <li><a href="#aeg-ablation">5. Probe &amp; Rollback Ablations</a></li>
-          <li><a href="#aeg-limits">6. Limitations &amp; Citation</a></li>
-        </ul>
-      </aside>
-
-      <main class="article">
-        <!-- P2 SEC 1 -->
-        <section id="aeg-problem">
-          <div class="section-tag">01 &middot; The Hidden Side Effect</div>
-          <h2>Training-Free Mitigation Is Two-Sided: <em>When</em> to Act Matters as Much as <em>How</em></h2>
-          <p>
-            Existing training-free defenses&mdash;<strong>PAI</strong>, <strong>VCD</strong>, <strong>CAI</strong>, <strong>EAZY</strong>, <strong>VisHead</strong>, and <strong>ClearSight</strong>&mdash;intervene unconditionally at every decoding step. Aggregate scores like CHAIR<sub>i</sub> hide a severe trade-off: while removing hallucinations from <em>BAD</em> outputs, they simultaneously inject brand-new hallucinations into <em>CLEAN</em> outputs.
-          </p>
-          <p>
-            Evaluating <strong>5 open-source LVLMs</strong> (<code>LLaVA-1.5-7B</code>, <code>LLaVA-1.5-13B</code>, <code>Shikra-7B</code>, <code>Qwen3-VL-8B</code>, <code>InternVL3.5-8B</code>) &times; <strong>6 mitigators</strong> across <strong>4 benchmarks</strong> (<code>CHAIR</code>, <code>AMBER-G</code>, <code>POPE</code>, <code>AMBER-D</code>), we measure the side-effect ratio <code>&rho;<sub>M</sub> = Added / Removed</code>:
-          </p>
-          <div class="compare-grid">
-            <div class="compare-card">
-              <h4>&#10060; Always-On Mitigation (Unconditional)</h4>
-              <p>
-                On captions, <code>&rho;<sub>M</sub></code> ranges from <strong>0.71&ndash;0.95</strong> on CHAIR and <strong>0.72&ndash;1.44</strong> on AMBER-G (adding &ge;1 new hallucination per removed one in <strong>11/30</strong> CHAIR pairs and <strong>16/30</strong> AMBER-G pairs; reaching <strong>32.4&times;</strong> on POPE).
-              </p>
-            </div>
-            <div class="compare-card ours">
-              <h4>&#9989; Gated Mitigation (Our Framework)</h4>
-              <p>
-                Reads pre-softmax attention scores during greedy decoding. Only when flagged (<code>p<sub>t</sub> &ge; &tau;</code>) does it rewind the KV cache and activate mitigator <code>M</code> for a short window&mdash;cutting clean-caption corruption by <strong>87&ndash;96%</strong> and runtime by <strong>37%</strong>.
-              </p>
-            </div>
-          </div>
-
-          <figure class="figure-card">
-            <img src="assets/figures/fig_aeg_main.png" alt="Paper 2 overview: two-sided mitigation, pre-softmax attention probe, KV-cache rollback, and clean outputs staying clean" loading="lazy" />
-            <figcaption class="figure-caption">
-              <strong>Paper 2, Figure 1 &mdash; Gated Mitigation Overview.</strong> (1) Unconditional mitigation removes <em>chair</em> but adds <em>backpack</em> and <em>handbag</em> on clean captions. (2) Pre-softmax attention histogram + moments &rarr; PCA-512 &rarr; MLP detects hallucinations at <code>0.94</code> AUROC vs. <code>0.71</code> token confidence. (3) On a flag (<code>p<sub>t</sub> &ge; &tau;</code>), rollback <code>b = 4</code> tokens (bounded by sentence start <code>&beta;</code>), crop KV cache, and enable <code>M</code> for <code>d = 10</code> tokens. (4) Side effects drop <code>242 &rarr; 55 (&minus;77%)</code> while keeping repairs intact.
-              <span class="zoom-hint">Click to zoom</span>
-            </figcaption>
-          </figure>
-        </section>
-
-        <!-- P2 SEC 2 -->
-        <section id="aeg-method">
-          <div class="section-tag">02 &middot; Framework</div>
-          <h2>Online Pre-Softmax Attention Probe + Windowed KV-Cache Rollback</h2>
-          <p>
-            Rather than relying on weak output token probabilities (mean AUROC only <code>64.4%</code>), our gate extracts rich <strong>pre-softmax visual-attention distribution features</strong> from all heads during the normal forward pass with zero extra decoding passes:
-          </p>
-          <ul>
-            <li><strong>Per-Head Distribution Features:</strong> Centered <code>16-bin</code> quantile-clipped histogram of pre-softmax image-token scores + <code>10</code> statistical moments (mean, std, max, top-5 mean, min, skew, kurtosis, image LSE, full-key LSE, and LSE gap) at query steps <code>q = p&minus;1, p</code>.</li>
-            <li><strong>Compact Nonlinear Classifier:</strong> Standardized &rarr; <code>PCA-512</code> + lightweight MLP with lexical/position priors (<code>[first_mention, repetition, pos/L_ref]</code>). Needs zero output logits and works plug-and-play behind any mitigator.</li>
-            <li><strong>Windowed KV-Cache Rollback:</strong> When an object word triggers <code>p<sub>t</sub> &ge; &tau;</code>, truncate text and KV cache back to <code>max(t &minus; b, &beta;)</code> (with <code>b = 4</code> tokens, never crossing sentence boundary <code>&beta;</code>), activate mitigator <code>M</code> for <code>d = 10</code> tokens, then seamlessly return to greedy decoding.</li>
-          </ul>
-        </section>
-
-        <!-- P2 SEC 3 -->
-        <section id="aeg-detection">
-          <div class="section-tag">03 &middot; Online Hallucination Detection</div>
-          <h2>Outperforming Logit, Entropy &amp; Post-Softmax Probes Across 5 LVLMs</h2>
-          <p>
-            Across all five open-source LVLMs (<code>LLaVA-1.5-7B</code>, <code>LLaVA-1.5-13B</code>, <code>Shikra-7B</code>, <code>Qwen3-VL-8B</code>, <code>InternVL3.5-8B</code>), our pre-softmax attention feature pipeline consistently beats all attention, confidence, and zero-shot baselines:
-          </p>
-          <div class="data-table-wrap">
-            <table class="data-table">
-              <thead>
-                <tr>
-                  <th>Detector / Feature Pipeline (Mean over 5 LVLMs)</th>
-                  <th class="num">Mean AUROC</th>
-                  <th class="num">Key Takeaway</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr class="highlight-row">
-                  <td><strong>AEG Gate Probe (Pre-softmax Hist + Moments + PCA-512 + MLP)</strong></td>
-                  <td class="num good">94.6%</td>
-                  <td class="num good">+2.5% AUROC / +8.0% AUPRC / +2.2% F1 vs. SOTA</td>
-                </tr>
-                <tr>
-                  <td>HaloProbe (Post-softmax + Logits SOTA)</td>
-                  <td class="num">92.1%</td>
-                  <td class="num">AUPRC 65.6% / F1 58.1% (vs. ours 73.6% / 60.3%)</td>
-                </tr>
-                <tr>
-                  <td>AEG Gate Probe (Low-Label Budget: <strong>250 images only</strong>)</td>
-                  <td class="num good">89.8%</td>
-                  <td class="num">Beats best zero-shot (81.1%) by +8.7 pp</td>
-                </tr>
-                <tr>
-                  <td>AEG Zero-Shot Transfer to AMBER-G (0 AMBER labels)</td>
-                  <td class="num good">90.9&ndash;92.5%</td>
-                  <td class="num">Strong cross-benchmark generalization</td>
-                </tr>
-                <tr>
-                  <td>HALMES (Token-Segment Anomaly)</td>
-                  <td class="num">75.3%</td>
-                  <td class="num">&minus;19.3 pp below AEG</td>
-                </tr>
-                <tr>
-                  <td>Model Output Confidence (Token Log-Probability)</td>
-                  <td class="num bad">64.4%</td>
-                  <td class="num">Weak calibration for object hallucinations</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </section>
-
-        <!-- P2 SEC 4 -->
-        <section id="aeg-mitigation">
-          <div class="section-tag">04 &middot; 5 LVLMs &times; 6 Mitigators &times; 4 Benchmarks</div>
-          <h2>Eliminating &gt;90% of New Hallucinations While Accelerating Decoding by 37%</h2>
-          <p>
-            Across all six mitigators (<strong>PAI, VCD, CAI, EAZY, VisHead, ClearSight</strong>), gating slashes Harm on every benchmark while keeping or improving overall CHAIR<sub>i</sub>, recall, and POPE/AMBER-D accuracy:
-          </p>
-          <ul>
-            <li><strong>Harm Reduction Across All 4 Benchmarks:</strong> CHAIR Harm drops <code>14.0&ndash;30.1 &rarr; 0.5&ndash;2.6</code> (significant in <strong>30/30</strong> pairs); AMBER-G drops <code>16.5&ndash;40.7 &rarr; 1.7&ndash;4.6</code>; POPE drops <code>0.2&ndash;13.2 &rarr; 0.0&ndash;0.8</code>; AMBER-D drops <code>0.4&ndash;18.1 &rarr; 0.1&ndash;2.6</code>.</li>
-            <li><strong>Preserving Repairs &amp; Recall:</strong> Every gated mitigator achieves CHAIR<sub>i</sub> &le; greedy (<code>8.8&ndash;12.6</code> vs. <code>12.8</code> greedy), whereas always-on VCD, CAI, and EAZY perform worse than greedy; for EAZY, gating recovers <strong>+18.6 pp of recall</strong>.</li>
-            <li><strong>Discriminative Safety (POPE &amp; AMBER-D):</strong> Every gated mitigator stays at or above greedy POPE accuracy/F1 (<code>92.8&ndash;94.7%</code> vs. <code>92.8%</code>) and AMBER-D accuracy (<code>50.3&ndash;55.9%</code> vs. <code>50.0%</code>).</li>
-            <li><strong>Faster Inference:</strong> Runtime drops from <code>1.89&ndash;2.73&times;</code> greedy down to <code>1.17&ndash;1.40&times;</code> (<strong>&minus;37%</strong> average mitigation time).</li>
-          </ul>
-
-          <div class="tabs-wrapper">
-            <div class="tab-buttons" role="tablist">
-              <button class="tab-btn active" data-tab="tab-aeg-tradeoff">Added vs. Removed Tradeoff</button>
-              <button class="tab-btn" data-tab="tab-aeg-dumbbell">Per-Model Dumbbell Audit</button>
-            </div>
-
-            <div class="tab-panel active" id="tab-aeg-tradeoff">
-              <figure class="figure-card" style="margin-top:0.5rem">
-                <img src="assets/figures/fig_aeg_tradeoff.png" alt="Hallucinations added vs removed on CHAIR across 5 LVLMs and 6 mitigators with and without AEG gate" loading="lazy" />
-                <figcaption class="figure-caption">
-                  <strong>Paper 2, Figure 2 &mdash; Hallucinations Added vs. Removed (CHAIR, 5 LVLMs &times; 6 Mitigators).</strong> Open markers: mitigator always-on; filled markers: with our Attention-Evidence Gate. Almost every always-on method hugs the diagonal (<code>Added &approx; Removed</code>); our gate shifts every method sharply left toward the ideal y-axis (near-zero added hallucinations).
-                  <span class="zoom-hint">Click to zoom</span>
-                </figcaption>
-              </figure>
-            </div>
-
-            <div class="tab-panel" id="tab-aeg-dumbbell">
-              <figure class="figure-card" style="margin-top:0.5rem">
-                <img src="assets/figures/fig_aeg_dumbbell.png" alt="Dumbbell comparison of objects added and removed without vs with AEG gate per model and mitigator" loading="lazy" />
-                <figcaption class="figure-caption">
-                  <strong>Paper 2, Figure 3 &mdash; Per-Model Dumbbell Audit (LLaVA-1.5-7B/13B, Shikra-7B, Qwen3-VL-8B, InternVL3.5-8B).</strong> Left column: massive collapse in newly added hallucinated objects across all 30 pairs. Right column: substantial retention of hallucination removals (even improving net removals for EAZY/VisHead on Qwen3-VL-8B and InternVL3.5-8B).
-                  <span class="zoom-hint">Click to zoom</span>
-                </figcaption>
-              </figure>
-            </div>
-          </div>
-        </section>
-
-        <!-- P2 SEC 5 -->
-        <section id="aeg-ablation">
-          <div class="section-tag">05 &middot; Ablations &amp; Mechanistic Signal</div>
-          <h2>Why Pre-Softmax Summary Statistics Beat Raw Maps &amp; Random Gates</h2>
-          <ul>
-            <li><strong>Selection Proof (Random &amp; Entropy Controls):</strong> Matched at the exact same flag rate, our attention gate beats both a random gate and an output-entropy gate in <strong>15 of 18</strong> pre-registered + Qwen3 tests.</li>
-            <li><strong>Feature Component Ablation:</strong> Removing the current-step token drops AUROC by <code>&minus;2.8 pp</code>; removing PCA drops <code>&minus;2.4 pp</code>; replacing the nonlinear MLP with a linear head drops <code>&minus;1.5 pp</code>; using spatial pooled raw attention maps instead of distribution summaries drops <code>2.6&ndash;3.2 pp</code> (<code>91.4&ndash;92.0%</code> vs. <code>94.6%</code>).</li>
-            <li><strong>Windowed Rollback Sensitivity:</strong> A 1-token rollback degrades CHAIR<sub>i</sub> by <code>+2.5</code> points (prior context still pulls the hallucinated noun back), whereas the compact <code>b = 4, d = 10</code> window matches full sentence rollback on <code>17/20</code> pairs at faster speed (<code>1.12&ndash;1.24&times;</code> vs. <code>1.14&ndash;1.50&times;</code>).</li>
-            <li><strong>Causal Grounding Analysis:</strong> On LLaVA-1.5, label-free grounding heads (<code>K = 20</code>) form the causal visual channel: blocking only the single patch they attend to flips <strong>93.4%</strong> of hallucinated vs. <strong>60.3%</strong> of correct answers (<code>90.4% vs. 66.0%</code> at matched confidence). On newer models (Qwen3-VL, InternVL3.5), the evidence spreads across all heads&mdash;explaining why reading all heads maximizes detection.</li>
-          </ul>
-        </section>
-
-        <!-- P2 SEC 6 -->
-        <section id="aeg-limits">
-          <div class="section-tag">06 &middot; Limitations &amp; Citation</div>
-          <h2>Honest Limitations &amp; BibTeX</h2>
-          <div class="callout amber">
-            <div class="callout-title">Limitations of Paper 2</div>
-            <p>
-              (1) Requires white-box access to pre-softmax attention scores and labeled captions for training each LVLM&rsquo;s probe (though 250 labeled images already reach <code>89.8%</code> AUROC).
-              (2) Performance depends on both the probe and the underlying mitigator: for a near-no-op mitigator like ClearSight (<code>C<sub>i</sub> = 12.4</code> vs. <code>12.8</code> greedy), gating cannot create repairs that the base mitigator lacks.
-              (3) Single-pass token-level mitigators behind the gate still remain bounded by fixed input image resolution&mdash;motivating <strong>Paper 3 (<code>AEG-TwA</code>)</strong>, which pairs AEG with active Gaze-Shift cropping and Claim-Blind Verification.
-            </p>
-          </div>
-          <h3>Citation</h3>
-          <div class="code-block">
-            <button class="copy-btn">Copy</button>
-<pre>@article{aeg2027,
-  title     = {An Attention-Evidence Gate Makes Training-Free Hallucination
-               Mitigation Selective},
-  author    = {Anonymous Authors},
-  year      = {2027},
-  note      = {Project page: https://mak-ta-reque.github.io/halhead-page/#paper-2}
-}</pre>
-          </div>
-        </section>
-      </main>
-    </div>
-  </div><!-- /#paper-2 -->
-
-  <!-- ===================================================================== -->
-  <!-- PAPER 3: THINKING WITH ATTENTION (AEG-TwA)                            -->
-  <!-- ===================================================================== -->
-  <div class="paper-view" id="paper-3" role="tabpanel">
-    <div class="paper-banner">
-      <div class="paper-banner-inner">
-        <div class="paper-banner-head">
-          <div class="paper-banner-title-wrap">
-            <span class="paper-pill p3">Paper 3 &middot; 4 VLM Families vs. 2024&ndash;2026 SOTAs &middot; Active Zoom &amp; GuardRW</span>
+            <span class="paper-pill p3">Paper 2 &middot; 4 VLM Families vs. 2024&ndash;2026 SOTAs &middot; Active Zoom &amp; GuardRW</span>
             <h2>Thinking with Attention (<code>AEG-TwA</code>): Attention-Gated Gaze-Shift Verification and Guarded Surgical Revision for VLMs</h2>
             <p class="paper-lead">
               <em>Every</em> single-pass 2024&ndash;2026 training-free defense&mdash;and even training-based <code>DualShield</code> &amp; <code>LoRA-DPO</code>&mdash;hits a hard resolution and visual-sycophancy ceiling. <strong>AEG-TwA</strong> breaks both ceilings with calibration-free <strong>Gaze-Shift cropping</strong>, <strong>Claim-Blind Zoom Inventory</strong>, and <strong>No-New-Object Guarded Surgical Revision (<code>GuardRW</code>)</strong>, sweeping <strong>4/4 VLM families</strong> with <code>NewH = 0</code>.
             </p>
           </div>
           <div class="paper-banner-actions">
-            <a class="btn btn-primary" href="assets/paper/twa_paper.pdf" target="_blank">&#128640; Paper 3 PDF (13 pp.)</a>
+            <a class="btn btn-primary" href="assets/paper/twa_paper.pdf" target="_blank">&#128640; Paper 2 PDF (13 pp.)</a>
             <a class="btn btn-secondary" href="#twa-qual">&#128269; Qualitative Cases</a>
           </div>
         </div>
@@ -1162,8 +903,8 @@ ans_clean = sess.mitigate(img, "Is interstitial fibrosis visible?", heads=heads,
     </div>
 
     <div class="page-layout">
-      <aside class="toc" aria-label="Paper 3 Table of Contents">
-        <div class="toc-title">Paper 3 &middot; AEG-TwA</div>
+      <aside class="toc" aria-label="Paper 2 Table of Contents">
+        <div class="toc-title">Paper 2 &middot; AEG-TwA</div>
         <ul>
           <li><a href="#twa-pipeline">1. 3-Stage AEG-TwA Pipeline</a></li>
           <li><a href="#twa-sota26">2. vs. 2024&ndash;2026 SOTAs</a></li>
@@ -1176,7 +917,7 @@ ans_clean = sess.mitigate(img, "Is interstitial fibrosis visible?", heads=heads,
       </aside>
 
       <main class="article">
-        <!-- P3 SEC 1 -->
+        <!-- P2 SEC 1 -->
         <section id="twa-pipeline">
           <div class="section-tag">01 &middot; Architecture</div>
           <h2>Breaking the Single-Pass Resolution &amp; Visual-Sycophancy Ceiling</h2>
@@ -1192,13 +933,13 @@ ans_clean = sess.mitigate(img, "Is interstitial fibrosis visible?", heads=heads,
           <figure class="figure-card">
             <img src="assets/figures/fig1_twa_pipeline.png" alt="Thinking with Attention (AEG-TwA) 3-stage pipeline overview" loading="lazy" />
             <figcaption class="figure-caption">
-              <strong>Paper 3, Figure 1 &mdash; Thinking with Attention (<code>AEG-TwA</code>) Pipeline.</strong> Stage 1 gates claims via 1-pass visual attention statistics + 2-scalar margin late fusion; Stage 2 zooms only ambiguous claims using zero-head-discovery Gaze-Shift Only cropping and Claim-Blind Zoom Inventory; Stage 3 applies Bayes-calibrated flipping or No-New-Object Guarded Surgical Revision (<code>GuardRW</code>).
+              <strong>Paper 2, Figure 1 &mdash; Thinking with Attention (<code>AEG-TwA</code>) Pipeline.</strong> Stage 1 gates claims via 1-pass visual attention statistics + 2-scalar margin late fusion; Stage 2 zooms only ambiguous claims using zero-head-discovery Gaze-Shift Only cropping and Claim-Blind Zoom Inventory; Stage 3 applies Bayes-calibrated flipping or No-New-Object Guarded Surgical Revision (<code>GuardRW</code>).
               <span class="zoom-hint">Click to zoom</span>
             </figcaption>
           </figure>
         </section>
 
-        <!-- P3 SEC 2 -->
+        <!-- P2 SEC 2 -->
         <section id="twa-sota26">
           <div class="section-tag">02 &middot; Head-to-Head vs. 2024&ndash;2026 SOTAs</div>
           <h2>&gt;40 pp Ahead of Every 2026 ICML, NeurIPS &amp; CVPR Baseline</h2>
@@ -1208,13 +949,13 @@ ans_clean = sess.mitigate(img, "Is interstitial fibrosis visible?", heads=heads,
           <figure class="figure-card">
             <img src="assets/figures/fig2_twa_sota_2026.png" alt="Comparison vs 2024-2026 ICML NeurIPS CVPR SOTAs on Hard-416 and CHAIR-100" loading="lazy" />
             <figcaption class="figure-caption">
-              <strong>Paper 3, Figure 2 &mdash; Apples-to-Apples vs. 2024&ndash;2026 SOTAs (Qwen3-VL-8B).</strong> Left: Hard-416 HNG<sub>2,1</sub> with 95% CIs (<code>&gt;30 pp</code> non-overlapping margin over SPIN and <code>&gt;40 pp</code> over all 2026 SOTAs). Right: CHAIR-100 HNG<sub>2,1</sub> where all prior baselines are negative while AEG-TwA + GuardRW reaches <code>+58.8%</code> with <code>NewH = 0</code>.
+              <strong>Paper 2, Figure 2 &mdash; Apples-to-Apples vs. 2024&ndash;2026 SOTAs (Qwen3-VL-8B).</strong> Left: Hard-416 HNG<sub>2,1</sub> with 95% CIs (<code>&gt;30 pp</code> non-overlapping margin over SPIN and <code>&gt;40 pp</code> over all 2026 SOTAs). Right: CHAIR-100 HNG<sub>2,1</sub> where all prior baselines are negative while AEG-TwA + GuardRW reaches <code>+58.8%</code> with <code>NewH = 0</code>.
               <span class="zoom-hint">Click to zoom</span>
             </figcaption>
           </figure>
         </section>
 
-        <!-- P3 SEC 3 -->
+        <!-- P2 SEC 3 -->
         <section id="twa-heads">
           <div class="section-tag">03 &middot; Mechanistic Ablation</div>
           <h2>The Detection-vs.-Localization Head Asymmetry</h2>
@@ -1228,13 +969,13 @@ ans_clean = sess.mitigate(img, "Is interstitial fibrosis visible?", heads=heads,
           <figure class="figure-card">
             <img src="assets/figures/fig3_twa_head_ablation.png" alt="Causal heads vs all-heads mean vs random heads ablation for detection and localization" loading="lazy" />
             <figcaption class="figure-caption">
-              <strong>Paper 3, Figure 3 &mdash; Controlled Head-Selection Ablation.</strong> Left: AEG Detection AUROC on Hard-416 (causal <code>S*+V*</code> beats random by +6.3&sigma;). Right: Spatial Crop Localization on Hard-200 holding the Claim-Blind verifier fixed (calibration-free <strong>Gaze-Shift Only</strong> wins every metric).
+              <strong>Paper 2, Figure 3 &mdash; Controlled Head-Selection Ablation.</strong> Left: AEG Detection AUROC on Hard-416 (causal <code>S*+V*</code> beats random by +6.3&sigma;). Right: Spatial Crop Localization on Hard-200 holding the Claim-Blind verifier fixed (calibration-free <strong>Gaze-Shift Only</strong> wins every metric).
               <span class="zoom-hint">Click to zoom</span>
             </figcaption>
           </figure>
         </section>
 
-        <!-- P3 SEC 4 -->
+        <!-- P2 SEC 4 -->
         <section id="twa-cross">
           <div class="section-tag">04 &middot; Architecture-Agnostic Generalization</div>
           <h2>4 / 4 VLM Family Sweep Head-to-Head Against 2025&ndash;2026 SOTAs</h2>
@@ -1287,13 +1028,13 @@ ans_clean = sess.mitigate(img, "Is interstitial fibrosis visible?", heads=heads,
           <figure class="figure-card">
             <img src="assets/figures/fig4_twa_cross_model.png" alt="Cross-model generalization across 4 VLM families: Qwen3-VL-8B, Qwen2.5-VL-7B, LLaVA-1.5-7B, and Gemma-3-4B vs 2025-2026 SOTAs" loading="lazy" />
             <figcaption class="figure-caption">
-              <strong>Paper 3, Figure 4 &mdash; Architecture-Agnostic 4-Family Sweep vs. 2025&ndash;2026 SOTAs.</strong> Left: Discriminative Hard-400/416 HNG<sub>2,1</sub> (4/4 wins with non-overlapping 95% CIs). Right: Generative CHAIR-100 HNG<sub>2,1</sub> where every 2026 SOTA is strictly negative across all 4 models while AEG-TwA + GuardRW is strictly positive on 4/4 models.
+              <strong>Paper 2, Figure 4 &mdash; Architecture-Agnostic 4-Family Sweep vs. 2025&ndash;2026 SOTAs.</strong> Left: Discriminative Hard-400/416 HNG<sub>2,1</sub> (4/4 wins with non-overlapping 95% CIs). Right: Generative CHAIR-100 HNG<sub>2,1</sub> where every 2026 SOTA is strictly negative across all 4 models while AEG-TwA + GuardRW is strictly positive on 4/4 models.
               <span class="zoom-hint">Click to zoom</span>
             </figcaption>
           </figure>
         </section>
 
-        <!-- P3 SEC 5 -->
+        <!-- P2 SEC 5 -->
         <section id="twa-scale">
           <div class="section-tag">05 &middot; Full-Scale Latency, Imbalance &amp; Training-Based Baselines</div>
           <h2>Held-Out CHAIR-500 (1.17&times;), Full 32,559 Rows (1.22&times;) &amp; DualShield / LoRA-DPO Ceiling</h2>
@@ -1301,18 +1042,18 @@ ans_clean = sess.mitigate(img, "Is interstitial fibrosis visible?", heads=heads,
             <strong>Strictly Held-Out CHAIR-500 (0% probe overlap, 898 claims, AEG AUROC 94.39%):</strong> <code>AEG-Cascade (.50 / .15&amp;Soft) + GuardRW</code> cuts CHAIR<sub>s</sub> from <code>23.20% &rarr; 6.40% [4.4, 8.8]</code> (<code>&minus;72.4%</code> rel.) and CHAIR<sub>i</sub> from <code>14.25% &rarr; 4.43%</code> with <strong>NewH = 0</strong>, higher Obj-F1 (<code>62.52%</code> vs. <code>62.15%</code>), and <strong>+45.3% HNG</strong> at just <strong>1.17&times; wall-clock latency</strong> (AEG adds only <code>0.17s/img</code>; <code>10.7%</code> zoom).
           </p>
           <p>
-            <strong>Full 32,559-Row Official 5-Benchmark Suite (20,567 unique queries, 0 test reduction):</strong> Every prior training-free 2024&ndash;2025 SOTA degrades below baseline under real 1:5 imbalance (<code>&minus;13.5%</code> to <code>&minus;242%</code> HNG). Even <em>training-based</em> single-pass surgical unlearning (<code>DualShield</code>) and <code>LoRA-DPO</code> across 5 VLMs (<code>7B&ndash;32B</code>, Paper 3 Appendix A Table 7) hit the same ceiling (<code>&minus;18.2%</code> to <code>+1.3%</code> HNG). Bayes-calibrated selective <strong>GazeShift Blind (<code>&Delta; &lt; &minus;6.0</code>, 7.3% trigger = 1.22&times; passes, 0 train)</strong> is the <em>only</em> method beating baseline across all 5/5 benchmarks (<code>89.87%</code> MicroAcc, <code>87.83%</code> MacroAcc, <code>87.18%</code> F1, <strong>72.1% Purity</strong>, <strong>+8.4% HNG</strong>, <strong>NewH = 0</strong>).
+            <strong>Full 32,559-Row Official 5-Benchmark Suite (20,567 unique queries, 0 test reduction):</strong> Every prior training-free 2024&ndash;2025 SOTA degrades below baseline under real 1:5 imbalance (<code>&minus;13.5%</code> to <code>&minus;242%</code> HNG). Even <em>training-based</em> single-pass surgical unlearning (<code>DualShield</code>) and <code>LoRA-DPO</code> across 5 VLMs (<code>7B&ndash;32B</code>, Paper 2 Appendix A Table 7) hit the same ceiling (<code>&minus;18.2%</code> to <code>+1.3%</code> HNG). Bayes-calibrated selective <strong>GazeShift Blind (<code>&Delta; &lt; &minus;6.0</code>, 7.3% trigger = 1.22&times; passes, 0 train)</strong> is the <em>only</em> method beating baseline across all 5/5 benchmarks (<code>89.87%</code> MicroAcc, <code>87.83%</code> MacroAcc, <code>87.18%</code> F1, <strong>72.1% Purity</strong>, <strong>+8.4% HNG</strong>, <strong>NewH = 0</strong>).
           </p>
           <figure class="figure-card">
             <img src="assets/figures/fig5_twa_full_scale.png" alt="Full-scale CHAIR-500 held-out latency Pareto and full 32,559-row 5-benchmark suite" loading="lazy" />
             <figcaption class="figure-caption">
-              <strong>Paper 3, Figure 5 &mdash; Full-Scale Efficiency &amp; Imbalance Proof (Qwen3-VL-8B).</strong> Left: CHAIR-500 strictly held-out latency vs. CHAIR<sub>s</sub> (1.17&times; wall-clock). Right: Full 32,559-row suite (1.22&times; passes, 5/5 benchmarks non-negative, NewH = 0).
+              <strong>Paper 2, Figure 5 &mdash; Full-Scale Efficiency &amp; Imbalance Proof (Qwen3-VL-8B).</strong> Left: CHAIR-500 strictly held-out latency vs. CHAIR<sub>s</sub> (1.17&times; wall-clock). Right: Full 32,559-row suite (1.22&times; passes, 5/5 benchmarks non-negative, NewH = 0).
               <span class="zoom-hint">Click to zoom</span>
             </figcaption>
           </figure>
         </section>
 
-        <!-- P3 SEC 6 -->
+        <!-- P2 SEC 6 -->
         <section id="twa-qual">
           <div class="section-tag">06 &middot; Qualitative Visual Proof</div>
           <h2>Authentic Claim-Blind Zoom Inventory &amp; <code>GuardRW</code> Trajectories</h2>
@@ -1322,13 +1063,13 @@ ans_clean = sess.mitigate(img, "Is interstitial fibrosis visible?", heads=heads,
           <figure class="figure-card">
             <img src="assets/figures/fig6_twa_qualitative.png" alt="Qualitative visual case studies of AEG-TwA Claim-Blind Zoom Inventory and GuardRW revision across MME-Hal, HallusionBench OCR, HallusionBench Chart, and held-out CHAIR" loading="lazy" />
             <figcaption class="figure-caption">
-              <strong>Paper 3, Figure 6 &mdash; Qualitative Case Studies (Qwen3-VL-8B).</strong> Four verified real examples showing single-pass baseline/SPIN failures, Claim-Blind Zoom Inventory outputs, corrected log-odds verdicts, and surgical <code>GuardRW</code> caption revision with zero newly introduced hallucinations.
+              <strong>Paper 2, Figure 6 &mdash; Qualitative Case Studies (Qwen3-VL-8B).</strong> Four verified real examples showing single-pass baseline/SPIN failures, Claim-Blind Zoom Inventory outputs, corrected log-odds verdicts, and surgical <code>GuardRW</code> caption revision with zero newly introduced hallucinations.
               <span class="zoom-hint">Click to zoom</span>
             </figcaption>
           </figure>
         </section>
 
-        <!-- P3 SEC 7 -->
+        <!-- P2 SEC 7 -->
         <section id="twa-cite">
           <div class="section-tag">07 &middot; Citation</div>
           <h2>BibTeX</h2>
@@ -1339,13 +1080,13 @@ ans_clean = sess.mitigate(img, "Is interstitial fibrosis visible?", heads=heads,
                and Guarded Surgical Revision for Vision-Language Models},
   author    = {Anonymous Authors},
   year      = {2026},
-  note      = {Project page: https://mak-ta-reque.github.io/halhead-page/#paper-3}
+  note      = {Project page: https://mak-ta-reque.github.io/halhead-page/#paper-2}
 }</pre>
           </div>
         </section>
       </main>
     </div>
-  </div><!-- /#paper-3 -->
+  </div><!-- /#paper-2 -->
 
   <!-- Lightbox Modal -->
   <div id="lightbox" role="dialog" aria-modal="true" aria-label="Zoomed figure viewer">
@@ -1355,10 +1096,9 @@ ans_clean = sess.mitigate(img, "Is interstitial fibrosis visible?", heads=heads,
 
   <footer>
     <p>
-      <strong>VLM Hallucination Research Program (3 Papers)</strong> &middot;
+      <strong>Hallucination-HeadFinder &amp; Thinking with Attention (2 Papers)</strong> &middot;
       <a href="#paper-1" data-paper-target="paper-1">Paper 1: halhead</a> (<a href="assets/paper/halhead_paper.pdf" target="_blank">PDF</a>) &middot;
-      <a href="#paper-2" data-paper-target="paper-2">Paper 2: AEG</a> (<a href="assets/paper/aeg_paper_main.pdf" target="_blank">PDF</a>) &middot;
-      <a href="#paper-3" data-paper-target="paper-3">Paper 3: AEG-TwA</a> (<a href="assets/paper/twa_paper.pdf" target="_blank">PDF</a>) &middot;
+      <a href="#paper-2" data-paper-target="paper-2">Paper 2: AEG-TwA</a> (<a href="assets/paper/twa_paper.pdf" target="_blank">PDF</a>) &middot;
       <a href="https://github.com/Mak-Ta-Reque/halhead-page" target="_blank">GitHub Repository</a>
     </p>
   </footer>
