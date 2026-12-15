@@ -97,9 +97,13 @@ function routeFromHash(initial = false) {
     activatePaper(raw, { scrollToBanner: !initial, updateHash: false });
     return;
   }
-  // Legacy #twa or #paper-3 aliases -> Paper 2 (AEG-TwA)
-  if (raw === "twa" || raw === "paper-3") {
+  // Legacy aliases -> Paper 2 (AEG-TwA) and Paper 3 (GazeUnlearn)
+  if (raw === "twa") {
     activatePaper("paper-2", { scrollToBanner: true, updateHash: false });
+    return;
+  }
+  if (raw === "unlearn" || raw === "gazeunlearn") {
+    activatePaper("paper-3", { scrollToBanner: true, updateHash: false });
     return;
   }
   const el = document.getElementById(raw);
