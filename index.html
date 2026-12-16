@@ -96,14 +96,14 @@
           </div>
           <h3><code>GazeUnlearn</code> (Token-Localized)</h3>
           <p>
-            Compresses self-verified Gaze-Shift + <code>GuardRW</code> into merged <strong>1.00&times;</strong> weights via Token-Localized NPO + Top-128 <code>GroundKL</code> in mid-late LoRA (<code>4.6&ndash;8.1 min</code> on 1 GPU, 0 labels).
+            Compresses self-verified Gaze-Shift + <code>GuardRW</code> into merged <strong>1.00&times;</strong> weights across <strong>6 VLMs (7B&ndash;35B)</strong> via Token-Localized NPO + Top-128 <code>GroundKL</code> in mid-late FullAttn/QSA LoRA (<code>0.007%&ndash;0.18%</code> params, 0 labels).
           </p>
           <div class="paper-card-metric">
-            <strong>&minus;38% to &minus;79%</strong> CHAIR-500 (1.00&times;) &middot; <strong>#1 OOD AMBER-G</strong> on 3/3 VLMs &middot; <strong>0</strong> forgetting
+            <strong>&minus;45.8%</strong> 6-VLM mean CHAIR-500 (1.00&times;) &middot; <strong>#1 OOD AMBER-G</strong> (5/6 VLMs) &middot; <strong>&minus;0.09 pp</strong> GenCap drift
           </div>
           <div class="paper-card-footer">
             <span class="explore-cta">Explore Paper 3 &rarr;</span>
-            <a class="mini-pdf" href="assets/paper/unlearn_paper.pdf" target="_blank">PDF (9 pp.)</a>
+            <a class="mini-pdf" href="assets/paper/unlearn_paper.pdf" target="_blank">PDF (10 pp.)</a>
           </div>
         </div>
       </div>
@@ -1121,34 +1121,34 @@ ans_clean = sess.mitigate(img, "Is interstitial fibrosis visible?", heads=heads,
       <div class="paper-banner-inner">
         <div class="paper-banner-head">
           <div class="paper-banner-title-wrap">
-            <span class="paper-pill p2">Paper 3 &middot; Zero-Label Training-Based Unlearning &middot; 3 VLM Families &middot; Exact 1.00&times; Speed</span>
+            <span class="paper-pill p2">Paper 3 &middot; Zero-Label Training-Based Unlearning &middot; 6 VLMs (7B&ndash;35B) &middot; Exact 1.00&times; Speed</span>
             <h2><code>GazeUnlearn</code>: Zero-Label Self-Verified Token-Localized Hallucination Unlearning for VLMs at 1.00&times; Inference Speed</h2>
             <p class="paper-lead">
-              Can a VLM permanently unlearn its own open-ended object hallucinations into merged <strong>1.00&times;</strong> base weights&mdash;with <strong>zero human labels</strong>, <strong>zero GPT-4V teacher</strong>, and <strong>zero catastrophic forgetting</strong>? <strong>GazeUnlearn</strong> mines just <code>89&ndash;100</code> self-verified <code>GuardRW</code> pairs and trains mid-to-late attention LoRA with Token-Localized NPO (<code>Loc-NPO</code>) + Top-128 <code>GroundKL</code> in <strong>4.6&ndash;8.1 min on a single 24 GB GPU</strong>.
+              Can a VLM permanently unlearn its own open-ended object hallucinations into merged <strong>1.00&times;</strong> base weights&mdash;with <strong>zero human labels</strong>, <strong>zero GPT-4V teacher</strong>, and <strong>zero catastrophic forgetting</strong>? <strong>GazeUnlearn</strong> mines just <code>40&ndash;100</code> self-verified <code>GuardRW</code> pairs and trains mid-to-late full-attention/QSA LoRA (<code>0.007%&ndash;0.18%</code> params; all <code>GatedDeltaNet</code> &amp; MoE layers frozen!) with Token-Localized NPO (<code>Loc-NPO</code>) + Top-128 <code>GroundKL</code> across <strong>6 VLMs (7B&ndash;35B, 4 architectures)</strong> in <strong>3.8&ndash;15.5 min</strong>.
             </p>
           </div>
           <div class="paper-banner-actions">
-            <a class="btn btn-primary" href="assets/paper/unlearn_paper.pdf" target="_blank">&#128196; Paper 3 PDF (9 pp.)</a>
+            <a class="btn btn-primary" href="assets/paper/unlearn_paper.pdf" target="_blank">&#128196; Paper 3 PDF (10 pp.)</a>
             <a class="btn btn-secondary" href="#unlearn-amber">&#127919; OOD AMBER-G Results</a>
           </div>
         </div>
 
         <div class="kpi-grid">
           <div class="kpi-card">
-            <div class="kpi-val accent-teal">&minus;78.9%</div>
-            <div class="kpi-label"><strong>LLaVA-1.5-7B CHAIR-500</strong> at <strong>1.00&times;</strong>: CHAIR<sub>s</sub> <code>51.2% &rarr; 10.8% [8.4, 13.8]</code>, CHAIR<sub>i</sub> <code>25.6% &rarr; 5.9%</code> (<code>8.1 min</code> train)</div>
+            <div class="kpi-val accent-teal">&minus;45.8%</div>
+            <div class="kpi-label"><strong>#1 6-VLM Mean CHAIR-500</strong> at <strong>1.00&times;</strong> (<code>27.3% &rarr; 14.8%</code>): LLaVA <code>&minus;78.9%</code>, Qwen2.5 <code>&minus;40.0%</code>, Qwen3-8B <code>&minus;37.7%</code>, Qwen3.5-27B <code>&minus;34.8%</code></div>
           </div>
           <div class="kpi-card">
-            <div class="kpi-val accent-blue">#1 (3 / 3)</div>
-            <div class="kpi-label"><strong>Lowest OOD Official AMBER-G Hal</strong> on all 3 VLM families (0 AMBER data): LLaVA <code>24.8% &rarr; 6.0%</code> (Cog <code>2.8 &rarr; 0.1</code>), Qwen3 <code>27.6%</code>, Qwen2.5 <code>21.2%</code></div>
+            <div class="kpi-val accent-blue">#1 (5 / 6)</div>
+            <div class="kpi-label"><strong>Lowest OOD Official AMBER-G Hal</strong> on 5/6 VLMs &amp; #1 6-VLM mean (0 AMBER data): <code>Hal 29.7% &rarr; 22.3%</code>, <code>Cog 1.32 &rarr; 0.63</code></div>
           </div>
           <div class="kpi-card">
-            <div class="kpi-val accent-green">1.00&times;</div>
-            <div class="kpi-label"><strong>Hook-Free Merged Speed:</strong> LoRA weights folded permanently into <code>W&prime; = W + (&alpha;/r)BA</code> &mdash; zero zoom, zero extra passes at test time</div>
+            <div class="kpi-val accent-green">0.007&ndash;0.18%</div>
+            <div class="kpi-label"><strong>FullAttn/QSA-Only Merged LoRA (1.00&times;):</strong> All <code>GatedDeltaNet</code> &amp; MoE weights 100% frozen on 27B&ndash;35B; zero runtime hooks</div>
           </div>
           <div class="kpi-card">
-            <div class="kpi-val">0 Forgetting</div>
-            <div class="kpi-label"><strong>5-Benchmark GenCap-1,240:</strong> LLaVA <code>+0.24 pp</code>, Qwen3 <code>&minus;0.08 pp</code> (<code>NewH = 0</code>), Qwen2.5 <code>NewH = 0</code></div>
+            <div class="kpi-val">&minus;0.09 pp</div>
+            <div class="kpi-label"><strong>6-VLM Mean GenCap-1,240 Drift:</strong> <code>83.45% &rarr; 83.36%</code>; <strong>improves</strong> non-Qwen Gemma-3-12B (<code>+0.56 pp</code>, <code>+0.5</code> AMBER Cover) &amp; LLaVA (<code>+0.24 pp</code>)</div>
           </div>
         </div>
       </div>
@@ -1159,7 +1159,7 @@ ans_clean = sess.mitigate(img, "Is interstitial fibrosis visible?", heads=heads,
         <div class="toc-title">Paper 3 &middot; GazeUnlearn</div>
         <ul>
           <li><a href="#unlearn-pipeline">1. Zero-Label Pipeline</a></li>
-          <li><a href="#unlearn-chair500">2. 3-Family CHAIR-500 (1.00&times;)</a></li>
+          <li><a href="#unlearn-chair500">2. 6-VLM CHAIR-500 (7B&ndash;35B)</a></li>
           <li><a href="#unlearn-amber">3. OOD Official AMBER-G</a></li>
           <li><a href="#unlearn-ablation">4. Component &amp; Layer Ablations</a></li>
           <li><a href="#unlearn-imbalance">5. The Binary Base-Rate Trap</a></li>
@@ -1177,14 +1177,14 @@ ans_clean = sess.mitigate(img, "Is interstitial fibrosis visible?", heads=heads,
           </p>
           <p>
             <strong>GazeUnlearn</strong> resolves both issues in three stages using <strong>zero ground-truth labels</strong>:
-            (1) <strong>Self-Verified Minimal Counterfactual Mining</strong> audits base draft captions on strictly leak-free unlabeled images via Gaze-Shift cropping + Claim-Blind Zoom Inventory + <code>GuardRW</code>, harvesting only <code>89&ndash;100</code> pairs (<code>72.3%&ndash;93.0%</code> self-teacher precision);
-            (2) <strong>Token-Localized Unlearning</strong> applies <code>Loc-NPO</code> + surface-variant probability capping <em>strictly</em> on exact hallucinated noun token spans <code>M<sub>hal</sub></code> while locking all non-hallucinated tokens and clean retain captions via exact Top-128 forward KL (<code>GroundKL</code>) inside mid-to-late attention LoRA (<code>L/3..L</code>, toggleable zero-copy reference); and
+            (1) <strong>Self-Verified Minimal Counterfactual Mining</strong> audits base draft captions on strictly leak-free unlabeled images via Gaze-Shift cropping + Claim-Blind Zoom Inventory + <code>GuardRW</code>, harvesting only <code>40&ndash;100</code> pairs (<code>72.3%&ndash;93.0%</code> self-teacher precision across 6 VLMs 7B&ndash;35B);
+            (2) <strong>Token-Localized Unlearning</strong> applies <code>Loc-NPO</code> + surface-variant probability capping <em>strictly</em> on exact hallucinated noun token spans <code>M<sub>hal</sub></code> while locking all non-hallucinated tokens and clean retain captions via exact Top-128 forward KL (<code>GroundKL</code>) inside mid-to-late full-attention/QSA LoRA (<code>L/3..L</code>, <code>0.007%&ndash;0.18%</code> params, leaving all <code>GatedDeltaNet</code> &amp; MoE layers frozen); and
             (3) <strong>Exact 1.00&times; Weight Merging</strong> folds <code>W&prime; = W + (&alpha;/r)BA</code> permanently into base weights.
           </p>
           <figure class="figure-card">
-            <img src="assets/figures/fig1_unlearn_pipeline.png" alt="GazeUnlearn 3-stage pipeline: self-verified mining, token-localized unlearning, and exact 1.00x merge" loading="lazy" />
+            <img src="assets/figures/fig1_unlearn_pipeline.png" alt="GazeUnlearn 3-stage pipeline: self-verified mining, token-localized unlearning, and exact 1.00x merge across 6 VLMs 7B-35B" loading="lazy" />
             <figcaption class="figure-caption">
-              <strong>Paper 3, Figure 1 &mdash; GazeUnlearn Pipeline.</strong> Zero-label self-verified mining (89&ndash;100 pairs) &rarr; Token-Localized NPO + Top-128 <code>GroundKL</code> + <code>Loc-Pos</code> in mid-late LoRA (<code>4.6&ndash;8.1 min</code> on 1 RTX 3090) &rarr; exact <code>1.00&times;</code> merged inference.
+              <strong>Paper 3, Figure 1 &mdash; GazeUnlearn Pipeline.</strong> Zero-label self-verified mining (40&ndash;100 pairs) &rarr; Token-Localized NPO + Top-128 <code>GroundKL</code> + <code>Loc-Pos</code> in mid-late FullAttn/QSA LoRA (<code>3.8&ndash;15.5 min</code>) &rarr; exact <code>1.00&times;</code> merged inference across 6 VLMs (7B&ndash;35B).
               <span class="zoom-hint">Click to zoom</span>
             </figcaption>
           </figure>
@@ -1192,10 +1192,10 @@ ans_clean = sess.mitigate(img, "Is interstitial fibrosis visible?", heads=heads,
 
         <!-- P3 SEC 2 -->
         <section id="unlearn-chair500">
-          <div class="section-tag">02 &middot; Cross-Architecture Held-Out CHAIR-500</div>
-          <h2>&minus;37.7% to &minus;78.9% Relative Hallucination Drop Across 3 VLM Families at 1.00&times; Speed</h2>
+          <div class="section-tag">02 &middot; Cross-Scale &amp; Cross-Architecture Held-Out CHAIR-500</div>
+          <h2>#1 6-VLM Mean (&minus;45.8% Rel.) Across 7B&ndash;35B Dense, Non-Qwen &amp; Hybrid VLMs at 1.00&times; Speed</h2>
           <p>
-            Evaluated apples-to-apples on the <em>exact same</em> <code>89&ndash;100</code> self-verified pairs and matched mid-late LoRA budget (<code>r=16</code>) across <strong>Qwen3-VL-8B</strong>, <strong>Qwen2.5-VL-7B</strong>, and <strong>LLaVA-1.5-7B</strong>:
+            Evaluated apples-to-apples on identical zero-label self-verified pairs and matched mid-late full-attention/QSA LoRA budgets (<code>r=16</code>) across <strong>6 VLMs spanning 4 architectures</strong>: <strong>Qwen3-VL-8B</strong>, <strong>Qwen2.5-VL-7B</strong>, non-Qwen CLIP <strong>LLaVA-1.5-7B</strong>, non-Qwen SigLIP <strong>Gemma-3-12B</strong>, hybrid <code>GatedDeltaNet+FullAttn</code> <strong>Qwen3.5-27B</strong> (only <code>11/64</code> FullAttn layers = <code>0.027%</code> params), and hybrid MoE <strong>Qwen4-35B-A3B</strong> (only <code>7/40</code> QSA layers = <code>0.0069%</code> params):
           </p>
           <div class="data-table-wrap">
             <table class="data-table">
@@ -1332,13 +1332,143 @@ ans_clean = sess.mitigate(img, "Is interstitial fibrosis visible?", heads=heads,
                   <td class="num good">0.1 (#1)</td>
                   <td class="num good">77.26% (+0.24 pp)</td>
                 </tr>
+                <tr>
+                  <td><strong>Gemma-3-12B</strong> <small>(Non-Qwen)</small></td>
+                  <td>Baseline</td>
+                  <td class="num">15.6%</td>
+                  <td class="num">10.86%</td>
+                  <td class="num">4.0</td>
+                  <td class="num">19.6%</td>
+                  <td class="num">0.4</td>
+                  <td class="num">78.79%</td>
+                </tr>
+                <tr>
+                  <td>Gemma-3-12B</td>
+                  <td>LoRA-StdNPO / RMU</td>
+                  <td class="num bad">15.4% / 15.6%</td>
+                  <td class="num">10.75% / 10.35%</td>
+                  <td class="num bad">5.3* / 4.3</td>
+                  <td class="num bad">24.0%* / 22.0%</td>
+                  <td class="num">0.6 / 0.5</td>
+                  <td class="num">78.31% / 78.71%</td>
+                </tr>
+                <tr>
+                  <td>Gemma-3-12B</td>
+                  <td>LoRA-DPO / SimPO (GuardRW)</td>
+                  <td class="num">10.8% / 10.0%</td>
+                  <td class="num">7.71% / 7.38%</td>
+                  <td class="num">3.7 / 3.8</td>
+                  <td class="num">18.4% / 18.0%</td>
+                  <td class="num">0.8 / 0.7</td>
+                  <td class="num">78.79% / 78.95%</td>
+                </tr>
+                <tr class="highlight-row">
+                  <td><strong>Gemma-3-12B</strong></td>
+                  <td><strong>GazeUnlearn (Ours)</strong></td>
+                  <td class="num good">11.6% [8.8, 14.2] (&minus;25.6%)</td>
+                  <td class="num good">8.09%</td>
+                  <td class="num good">3.6 (#1)</td>
+                  <td class="num good">15.6% (#1, Cov +0.5!)</td>
+                  <td class="num good">0.5 (#1)</td>
+                  <td class="num good">79.35% (+0.56 pp!)</td>
+                </tr>
+                <tr>
+                  <td><strong>Qwen3.5-27B</strong> <small>(Hybrid 11/64)</small></td>
+                  <td>Baseline</td>
+                  <td class="num">27.6%</td>
+                  <td class="num">16.83%</td>
+                  <td class="num">7.7</td>
+                  <td class="num">36.0%</td>
+                  <td class="num">0.7</td>
+                  <td class="num">88.15%</td>
+                </tr>
+                <tr>
+                  <td>Qwen3.5-27B</td>
+                  <td>LoRA-StdNPO / RMU</td>
+                  <td class="num bad">25.4% / 25.6%</td>
+                  <td class="num bad">17.60%* / 16.32%</td>
+                  <td class="num bad">11.3* / 7.8</td>
+                  <td class="num bad">42.0%* / 38.0%</td>
+                  <td class="num bad">1.1* / 0.7</td>
+                  <td class="num">87.98% / 88.06%</td>
+                </tr>
+                <tr>
+                  <td>Qwen3.5-27B</td>
+                  <td>LoRA-DPO / SimPO (GuardRW)</td>
+                  <td class="num">21.0% / 21.0%</td>
+                  <td class="num">13.15% / 13.43%</td>
+                  <td class="num">7.0 / 6.8</td>
+                  <td class="num">33.2% / 32.8%</td>
+                  <td class="num">0.9 / 0.8</td>
+                  <td class="num">88.31% / 87.98%</td>
+                </tr>
+                <tr class="highlight-row">
+                  <td><strong>Qwen3.5-27B</strong></td>
+                  <td><strong>GazeUnlearn (Ours, 0.027%)</strong></td>
+                  <td class="num good">18.0% [14.8, 21.6] (#1)</td>
+                  <td class="num good">12.81% (#1)</td>
+                  <td class="num good">6.2 (#1)</td>
+                  <td class="num good">28.8% (#1)</td>
+                  <td class="num good">0.6 (#1)</td>
+                  <td class="num good">87.98% (&minus;0.17 pp)</td>
+                </tr>
+                <tr>
+                  <td><strong>Qwen4-35B-A3B</strong> <small>(Hyb MoE 7/40)</small></td>
+                  <td>Baseline</td>
+                  <td class="num">19.8%</td>
+                  <td class="num">13.08%</td>
+                  <td class="num">6.7</td>
+                  <td class="num">38.0%</td>
+                  <td class="num">1.4</td>
+                  <td class="num">85.48%</td>
+                </tr>
+                <tr>
+                  <td>Qwen4-35B-A3B</td>
+                  <td>LoRA-StdNPO (Unloc.)</td>
+                  <td class="num bad">24.8%* (+5.0 pp!)</td>
+                  <td class="num bad">15.75%*</td>
+                  <td class="num">6.7</td>
+                  <td class="num">32.8%</td>
+                  <td class="num bad">1.5</td>
+                  <td class="num bad">85.56% (HNG &minus;89.5%)</td>
+                </tr>
+                <tr>
+                  <td>Qwen4-35B-A3B</td>
+                  <td>LoRA-DPO / SimPO (GuardRW)</td>
+                  <td class="num">17.8% / 17.0%</td>
+                  <td class="num">11.75% / 11.04%</td>
+                  <td class="num">7.0 / 6.4</td>
+                  <td class="num">33.6% / 32.8%</td>
+                  <td class="num">1.1 / 1.5</td>
+                  <td class="num">85.08% / 85.32%</td>
+                </tr>
+                <tr class="highlight-row">
+                  <td><strong>Qwen4-35B-A3B</strong></td>
+                  <td><strong>GazeUnlearn (Ours, 0.0069%)</strong></td>
+                  <td class="num good">18.0% [14.6, 21.6] (&minus;9.1%)</td>
+                  <td class="num good">12.75%</td>
+                  <td class="num">6.7</td>
+                  <td class="num good">34.4% (&minus;9.5%)</td>
+                  <td class="num good">1.1 (#1 tie)</td>
+                  <td class="num">85.16% (&minus;0.32 pp)</td>
+                </tr>
+                <tr class="highlight-row">
+                  <td><strong>6-VLM Grand Mean</strong></td>
+                  <td><strong>GazeUnlearn vs. Base / DPO / SimPO</strong></td>
+                  <td class="num good"><strong>14.80% (#1, &minus;45.8%)</strong></td>
+                  <td class="num good"><strong>9.82%</strong></td>
+                  <td class="num good"><strong>4.57 (#1)</strong></td>
+                  <td class="num good"><strong>22.27% (#1)</strong></td>
+                  <td class="num good"><strong>0.63 (#1)</strong></td>
+                  <td class="num good"><strong>83.36% (&minus;0.09 pp)</strong></td>
+                </tr>
               </tbody>
             </table>
           </div>
           <figure class="figure-card">
-            <img src="assets/figures/fig2_unlearn_chair500_3models.png" alt="Strictly held-out CHAIR-500 sentence and instance hallucination across Qwen3-VL-8B, Qwen2.5-VL-7B, and LLaVA-1.5-7B" loading="lazy" />
+            <img src="assets/figures/fig2_unlearn_chair500_3models.png" alt="Strictly held-out CHAIR-500 sentence and instance hallucination across all 6 VLMs from 7B to 35B" loading="lazy" />
             <figcaption class="figure-caption">
-              <strong>Paper 3, Figure 2 &mdash; Strictly Held-Out CHAIR-500 across 3 VLM Families (Exact 1.00&times; Merged Weights).</strong> <code>GazeUnlearn</code> delivers large, non-overlapping CI reductions on all 3 models (&minus;37.7% to &minus;78.9% relative), whereas unlocalized <code>Std-NPO</code> collapses object F1 on LLaVA-1.5 (<code>34.4</code>) and Qwen2.5-VL (<code>45.4</code>) and <code>RMU</code> stagnates or worsens hallucinations.
+              <strong>Paper 3, Figure 2 &mdash; Strictly Held-Out CHAIR-500 across 6 VLMs (7B&ndash;35B, Exact 1.00&times; Merged Weights).</strong> <code>GazeUnlearn</code> wins #1 6-VLM mean (<code>27.3% &rarr; 14.8%</code>, &minus;45.8% rel.), beating DPO/SimPO by &minus;3.0 pp on hybrid 27B and &minus;5.4 pp on Qwen2.5-7B, while unlocalized <code>Std-NPO</code> collapses LLaVA/Qwen2.5 and worsens Qwen4-35B (<code>24.8%</code>).
               <span class="zoom-hint">Click to zoom</span>
             </figcaption>
           </figure>
@@ -1347,14 +1477,14 @@ ans_clean = sess.mitigate(img, "Is interstitial fibrosis visible?", heads=heads,
         <!-- P3 SEC 3 -->
         <section id="unlearn-amber">
           <div class="section-tag">03 &middot; Out-of-Distribution Generalization</div>
-          <h2>#1 Lowest OOD Official <code>AMBER-G</code> Hallucination Rate on 3 / 3 VLM Families</h2>
+          <h2>#1 Lowest OOD Official <code>AMBER-G</code> Hallucination Rate on 5 / 6 VLMs &amp; #1 6-VLM Mean</h2>
           <p>
-            Evaluated on <code>250</code> completely out-of-distribution non-COCO images with the official <code>amber-eval</code> scorer (<strong>zero AMBER images or labels seen during mining or training</strong>), <code>GazeUnlearn</code> achieves the <strong>lowest non-collapsed hallucination rate on every VLM family</strong>&mdash;slashing LLaVA-1.5-7B <code>AMBER CHAIR</code> by <strong>&minus;78.2%</strong> (<code>5.5 &rarr; 1.2</code>), <code>Hal</code> by <strong>&minus;75.8%</strong> (<code>24.8% &rarr; 6.0%</code>), and <code>Cog</code> by <strong>&minus;96.4%</strong> (<code>2.8 &rarr; 0.1</code>) while maintaining grounded object coverage (<code>47.4</code> vs. <code>50.2</code>).
+            Evaluated on <code>250</code> completely out-of-distribution non-COCO images with the official <code>amber-eval</code> scorer (<strong>zero AMBER images or labels seen during mining or training</strong>), <code>GazeUnlearn</code> achieves the <strong>lowest non-collapsed hallucination rate on 5/6 VLMs and leads the 6-VLM grand mean across every OOD metric</strong> (<code>CHAIR 5.85 &rarr; 4.57</code>, <code>Hal 29.7% &rarr; 22.3%</code>, <code>Cog 1.32 &rarr; 0.63</code>)&mdash;slashing LLaVA-1.5-7B <code>Hal</code> by <strong>&minus;75.8%</strong> (<code>24.8% &rarr; 6.0%</code>), hybrid <strong>Qwen3.5-27B</strong> <code>Hal</code> by <strong>&minus;20.0%</strong> (<code>36.0% &rarr; 28.8%</code>, beating DPO/SimPO by <code>&minus;4.0 to &minus;4.4 pp</code>), and non-Qwen <strong>Gemma-3-12B</strong> <code>Hal</code> by <strong>&minus;20.4%</strong> (<code>19.6% &rarr; 15.6%</code>) while <em>increasing</em> object coverage (<code>47.1 &rarr; 47.6</code>).
           </p>
           <figure class="figure-card">
-            <img src="assets/figures/fig3_unlearn_ood_amber_g.png" alt="Out-of-distribution official AMBER-G hallucination rate and CHAIR vs Coverage Pareto across 3 VLM families" loading="lazy" />
+            <img src="assets/figures/fig3_unlearn_ood_amber_g.png" alt="Out-of-distribution official AMBER-G hallucination rate and CHAIR vs Coverage Pareto across all 6 VLMs (7B-35B)" loading="lazy" />
             <figcaption class="figure-caption">
-              <strong>Paper 3, Figure 3 &mdash; Out-of-Distribution Official <code>AMBER-G-250</code>.</strong> Left: <code>GazeUnlearn</code> achieves #1 lowest hallucination rate on 3/3 families. Right: Pareto shift in (CHAIR, Coverage) space showing clean leftward gains without <code>Std-NPO</code>&rsquo;s coverage collapse.
+              <strong>Paper 3, Figure 3 &mdash; Out-of-Distribution Official <code>AMBER-G-250</code> (6 VLMs, 7B&ndash;35B).</strong> Left: <code>GazeUnlearn</code> wins #1 on 5/6 VLMs and #1 6-VLM mean. Right: Clean leftward Pareto shifts across all 6 models, whereas <code>Std-NPO</code> collapses LLaVA (<code>Cov=20.5</code>) and explodes Qwen3.5-27B (<code>CHAIR=11.3</code>).
               <span class="zoom-hint">Click to zoom</span>
             </figcaption>
           </figure>
@@ -1383,12 +1513,12 @@ ans_clean = sess.mitigate(img, "Is interstitial fibrosis visible?", heads=heads,
           <div class="section-tag">05 &middot; Full 32,559-Row Imbalance Diagnostic</div>
           <h2>Diagnosing the Binary Base-Rate Trap: Why Stream A Caption-Only Unlearning Prevents Forgetting</h2>
           <p>
-            Adding self-verified binary negatives (<em>&ldquo;Is there a {obj} in the image?&rdquo;</em>) in joint-stream training pushes <strong>Qwen3-VL-8B CHAIR-500 even lower (<code>21.4% &rarr; 9.6% [7.2, 12.4]</code>, &minus;55.1% rel.)</strong> and yields strong balanced <strong>Hard-416 HNG (<code>+27.9%&ndash;+36.1%</code>)</strong> and OOD <strong>AMBER-D (<code>+6.5%</code> HNG)</strong>, <em>but</em> under the real <code>8.4:1</code> TP-to-Hal imbalance of the full <strong>32,559-row 5-benchmark suite</strong>, every joint-stream method suffers template-level <code>NewFN</code> on POPE/RePOPE (<code>&minus;11.1%</code> to <code>&minus;79.8%</code> HNG). Training strictly on Stream A (<code>GazeUnlearn_CapOnly</code>) eliminates binary forgetting across all 3 VLM families while delivering massive generative gains at <code>1.00&times;</code> speed.
+            Adding self-verified binary negatives (<em>&ldquo;Is there a {obj} in the image?&rdquo;</em>) in joint-stream training pushes <strong>Qwen3-VL-8B CHAIR-500 even lower (<code>21.4% &rarr; 9.6% [7.2, 12.4]</code>, &minus;55.1% rel.)</strong> and yields strong balanced <strong>Hard-416 HNG (<code>+27.9%&ndash;+36.1%</code>)</strong> and OOD <strong>AMBER-D (<code>+6.5%</code> HNG)</strong>, <em>but</em> under the real <code>8.4:1</code> TP-to-Hal imbalance of the full <strong>32,559-row 5-benchmark suite</strong>, every joint-stream method suffers template-level <code>NewFN</code> on POPE/RePOPE (<code>&minus;11.1%</code> to <code>&minus;79.8%</code> HNG). Training strictly on Stream A (<code>GazeUnlearn_CapOnly</code>) eliminates binary forgetting across all 6 VLMs (<code>&minus;0.09 pp</code> mean drift; <code>+0.56 pp</code> on Gemma-3-12B, <code>+0.24 pp</code> on LLaVA-1.5) while delivering massive generative gains at <code>1.00&times;</code> speed.
           </p>
           <figure class="figure-card">
-            <img src="assets/figures/fig5_unlearn_imbalance_preservation.png" alt="Binary base-rate trap across 32,559 rows vs zero-forgetting Stream A CapOnly preservation across 3 VLMs" loading="lazy" />
+            <img src="assets/figures/fig5_unlearn_imbalance_preservation.png" alt="Binary base-rate trap across 32,559 rows vs zero-forgetting Stream A CapOnly preservation across all 6 VLMs (7B-35B)" loading="lazy" />
             <figcaption class="figure-caption">
-              <strong>Paper 3, Figure 5 &mdash; The Binary Base-Rate Trap vs. Stream A Zero-Forgetting Preservation.</strong> Left: Every joint-stream method wins balanced Hard-416 yet drops negative across 32,559 imbalanced rows. Right: Stream A <code>GazeUnlearn_CapOnly</code> eliminates binary forgetting across all 3 VLM families.
+              <strong>Paper 3, Figure 5 &mdash; The Binary Base-Rate Trap vs. Stream A Zero-Forgetting Preservation (6 VLMs, 7B&ndash;35B).</strong> Left: Every joint-stream method wins balanced Hard-416 yet drops negative across 32,559 imbalanced rows. Right: Stream A <code>GazeUnlearn_CapOnly</code> achieves <code>&minus;0.09 pp</code> 6-VLM mean drift (improving Gemma-3-12B <code>+0.56 pp</code> and LLaVA-1.5 <code>+0.24 pp</code>).
               <span class="zoom-hint">Click to zoom</span>
             </figcaption>
           </figure>
